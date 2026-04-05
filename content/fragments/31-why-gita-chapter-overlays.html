@@ -1,0 +1,251 @@
+<!-- ===== WHY GITA CHAPTER OVERLAYS ====== -->
+<!-- ══════════════════════════════════════ -->
+
+<div id="whyGitaOverlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:7500;overflow-y:auto;background:#060f1e;font-family:'DM Sans',sans-serif;">
+
+  <!-- ── Sticky Header ── -->
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,15,30,0.97);backdrop-filter:blur(10px);padding:1rem 2rem;border-bottom:1px solid rgba(201,168,76,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;">
+    <div>
+      <div style="font-size:0.58rem;letter-spacing:0.22em;color:#C9A84C;text-transform:uppercase;margin-bottom:0.2rem;">Why GITA</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#FFFFFF;" id="wgo-heading-text">भारत को GITA क्यों चाहिए</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <!-- Language Toggle -->
+      <div style="display:flex;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;overflow:hidden;">
+        <button id="wgo-btn-hi" onclick="wgoSetLang('hi')" style="padding:0.35rem 0.9rem;font-size:0.72rem;border:none;cursor:pointer;background:#C9A84C;color:#0A0E1A;font-weight:700;letter-spacing:0.05em;transition:all 0.2s;">हिंदी</button>
+        <button id="wgo-btn-en" onclick="wgoSetLang('en')" style="padding:0.35rem 0.9rem;font-size:0.72rem;border:none;cursor:pointer;background:transparent;color:rgba(201,168,76,0.7);font-weight:600;letter-spacing:0.05em;transition:all 0.2s;">English</button>
+      </div>
+      <button onclick="closeWhyGita()" style="background:transparent;border:1px solid rgba(201,168,76,0.3);color:#D4DFF0;padding:0.4rem 1.1rem;font-size:0.78rem;cursor:pointer;">✕ Close</button>
+    </div>
+  </div>
+
+  <!-- ── Hero Statement ── -->
+  <div style="max-width:960px;margin:0 auto;padding:2.5rem 2rem 0;">
+
+    <!-- Manifesto Hero Block -->
+    <div style="text-align:center;margin-bottom:2rem;padding:2.5rem 2rem;background:linear-gradient(135deg,rgba(201,168,76,0.04) 0%,rgba(6,15,30,0) 60%);border:1px solid rgba(201,168,76,0.1);position:relative;overflow:hidden;">
+      <!-- background watermark -->
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:12rem;color:rgba(201,168,76,0.03);font-weight:700;white-space:nowrap;pointer-events:none;user-select:none;">GITA</div>
+
+      <div class="wgo-hi">
+        <div style="font-size:0.62rem;letter-spacing:0.25em;color:#C9A84C;text-transform:uppercase;margin-bottom:1.2rem;">भारत के लिए एक रणनीतिक घोषणा</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:#FFFFFF;line-height:1.2;margin-bottom:1rem;">
+          AI युग में दुनिया की सबसे बड़ी प्रतिस्पर्धा<br>
+          <em style="color:#C9A84C;">तकनीक की नहीं — <strong style="font-weight:600;">सोच की</strong> होगी।</em>
+        </div>
+        <p style="font-size:0.92rem;color:#D4DFF0;max-width:640px;margin:0 auto 1.8rem;line-height:1.9;">
+          Apple एक company अकेले भारत की पूरी GDP से बड़ी हो गई। भारत में 1,700+ GCC हैं — लेकिन सिर्फ 5 शहरों में। करोड़ों डिग्रियाँ हैं — लेकिन deep thinkers कम हैं। यह coincidence नहीं है। यह एक <strong style="color:#FFFFFF;">systemic thinking deficit</strong> है।
+        </p>
+        <!-- 3 stark numbers -->
+                <!-- 4 stark numbers 2x2 grid -->
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;max-width:620px;margin:0 auto 1.5rem;">
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">$4T</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">Apple अकेले — भारत की पूरी GDP ($3.7T) से बड़ी</div>
+          </div>
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">90%</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">GCC सिर्फ 5 शहरों में — बाकी भारत बाहर</div>
+          </div>
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">0</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">Interbrand Global Top 100 में एक भी भारतीय brand नहीं (2025)</div>
+          </div>
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">2.7M</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">NITI Aayog (Oct 2025): AI से 2031 तक jobs खतरे में</div>
+          </div>
+        </div>
+        </div>
+        <div style="font-size:0.78rem;color:#8A97B8;line-height:1.7;">
+          नीचे दिए 9 chapters में वो सब है जो भारत की leadership, corporates और आम नागरिक को जानना चाहिए।
+        </div>
+      </div>
+
+      <div class="wgo-en" style="display:none;">
+        <div style="font-size:0.62rem;letter-spacing:0.25em;color:#C9A84C;text-transform:uppercase;margin-bottom:1.2rem;">A Strategic Manifesto for India</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:#FFFFFF;line-height:1.2;margin-bottom:1rem;">
+          The greatest competition of the AI era<br>
+          <em style="color:#C9A84C;">will not be about technology — it will be about <strong style="font-weight:600;">thinking.</strong></em>
+        </div>
+        <p style="font-size:0.92rem;color:#D4DFF0;max-width:640px;margin:0 auto 1.8rem;line-height:1.9;">
+          One company — Apple — became larger than India's entire GDP. India has 1,700+ GCCs — but only in 5 cities. Millions of degrees — but a shortage of deep thinkers. This is not coincidence. It is a <strong style="color:#FFFFFF;">systemic thinking deficit.</strong>
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;max-width:620px;margin:0 auto 1.5rem;">
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">$4T</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">Apple alone — exceeded India's entire GDP ($3.7T)</div>
+          </div>
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">90%</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">GCCs in just 5 cities — rest of India excluded</div>
+          </div>
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">0</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">No Indian brand in Interbrand's Global Top 100 (2025)</div>
+          </div>
+          <div style="text-align:center;padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#C9A84C;font-weight:700;line-height:1;">2.7M</div>
+            <div style="font-size:0.63rem;color:#8A97B8;margin-top:0.3rem;line-height:1.5;">NITI Aayog (Oct 2025): Jobs at risk from AI by 2031</div>
+          </div>
+        </div>
+        <div style="font-size:0.78rem;color:#8A97B8;line-height:1.7;">
+          The 9 chapters below contain what India's leadership, corporates, and citizens need to understand.
+        </div>
+      </div>
+    </div><!-- end hero block -->
+
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div class="wgo-hi" style="font-size:0.82rem;color:rgba(212,223,240,0.8);line-height:1.75;max-width:640px;margin:0 auto;font-style:italic;">हर एक chapter को ध्यान से पढ़ें और भविष्य में आने वाली समस्याओं की गहराई को समझें। और उसके अनुसार आज से ही अपनी सोच और आदतों को बदलने की कोशिश करें।</div>
+      <div class="wgo-en" style="display:none;font-size:0.82rem;color:rgba(212,223,240,0.8);line-height:1.75;max-width:640px;margin:0 auto;font-style:italic;">Read each chapter carefully and understand the depth of the challenges that lie ahead. Starting today, make a conscious effort to change your thinking and habits accordingly.</div>
+    </div>
+
+    <!-- ── 9 Cards Grid ── -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem;">
+
+      <!-- Card 01 -->
+      <div onclick="openWgChapter(1)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">01</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">AI युग: बदलाव और बेरोज़गारी</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">AI Era: Change & Unemployment</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">2031 तक 2.7M jobs खतरे में — NITI Aayog। भारत तैयार नहीं।</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">2.7M jobs at risk by 2031 — NITI Aayog. And India is unprepared.</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 02 -->
+      <div onclick="openWgChapter(2)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">02</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">भारत का Thinking Deficit</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">India's Thinking Deficit</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">करोड़ों डिग्री, लेकिन high-level thinkers की कमी</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">Millions of degrees — but a severe shortage of high-level thinkers</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 03 -->
+      <div onclick="openWgChapter(3)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">03</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">GCC अर्थव्यवस्था और असमानता</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">GCC Economy & Inequality</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">1,700+ GCC — सिर्फ 5 शहरों में। बाकी भारत बाहर क्यों?</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">1,700+ GCCs — concentrated in just 5 cities. Why is the rest of India excluded?</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 04 -->
+      <div onclick="openWgChapter(4)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">04</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">भारतीय कॉर्पोरेट का आईना</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">The Corporate Mirror</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">Apple $4T — भारत की GDP से बड़ी। Reliance (भारत की #1) = $207B। Interbrand Top 100 में एक भी Indian brand नहीं।</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">Apple $4T — bigger than India's GDP. Reliance (India #1) = $207B. Zero Indian brands in Interbrand's Global Top 100.</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 05 -->
+      <div onclick="openWgChapter(5)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">05</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">Thinking Economy: भविष्य की currency</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">Thinking Economy: The Future Currency</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">AI सब कुछ automate करेगा — सिवाय quality thinking के</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">AI will automate everything — except quality thinking</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 06 -->
+      <div onclick="openWgChapter(6)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">06</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">Global Cognitive Standard</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">Global Cognitive Standard</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">CIBIL credit score जैसा — पर सोचने की क्षमता का। भारत से।</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">Like a credit score — but for thinking capability. Built from India.</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 07 -->
+      <div onclick="openWgChapter(7)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">07</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">Thinking Auditors: नया भारतीय निर्यात</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">Thinking Auditors: India's New Export</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">IT के बाद भारत का अगला वैश्विक पेशा — Cognitive Consulting</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">After IT — India's next global profession: Cognitive Consulting</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 08 -->
+      <div onclick="openWgChapter(8)" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.4)';this.style.background='rgba(201,168,76,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.background='rgba(255,255,255,0.02)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,rgba(201,168,76,0.1));"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.15);font-weight:700;line-height:1;">08</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">भारत: Global Thinking Capital</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#FFFFFF;font-weight:600;margin:0.4rem 0 0.35rem;line-height:1.3;">India: Global Thinking Capital</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">युवा + Digital + IT अनुभव — दुनिया को lead करने का असली मौका</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">Youth + Digital + IT experience — India's real chance to lead the world</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+      <!-- Card 09 — FOMO -->
+      <div onclick="openWgChapter(9)" style="background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.25);padding:0;cursor:pointer;transition:all 0.25s;overflow:hidden;border-radius:2px;" onmouseover="this.style.borderColor='rgba(201,168,76,0.7)';this.style.background='rgba(201,168,76,0.08)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.25)';this.style.background='rgba(201,168,76,0.04)'">
+        <div style="height:3px;background:linear-gradient(90deg,#C9A84C,#E8C87A);"></div>
+        <div style="padding:1.3rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(201,168,76,0.4);font-weight:700;line-height:1;">09</div>
+          <div class="wgo-hi" style="font-size:0.92rem;color:#C9A84C;font-weight:700;margin:0.4rem 0 0.35rem;line-height:1.3;">जुड़ें या पीछे रह जाएँ</div>
+          <div class="wgo-en" style="display:none;font-size:0.92rem;color:#C9A84C;font-weight:700;margin:0.4rem 0 0.35rem;line-height:1.3;">Join or Be Left Behind</div>
+          <div class="wgo-hi" style="font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">GITA से जुड़ने के फायदे और न जुड़ने की कीमत</div>
+          <div class="wgo-en" style="display:none;font-size:0.73rem;color:#8A97B8;line-height:1.6;margin-bottom:0.9rem;">The cost of joining GITA vs. the price of staying out</div>
+          <div style="font-size:0.65rem;color:#C9A84C;letter-spacing:0.1em;">READ →</div>
+        </div>
+      </div>
+
+    </div><!-- end grid -->
+
+    <!-- CTA -->
+    <div style="text-align:center;padding:2rem 0 3rem;border-top:1px solid rgba(255,255,255,0.06);">
+      <button onclick="openAudit();closeWhyGita()" style="background:#C9A84C;color:#0A0E1A;border:none;padding:1rem 2.5rem;font-size:0.88rem;font-weight:700;cursor:pointer;letter-spacing:0.06em;margin-right:0.8rem;">🧠 Free Thinking Audit शुरू करें →</button>
+      <button onclick="closeWhyGita()" style="background:transparent;border:1px solid rgba(255,255,255,0.15);color:#D4DFF0;padding:1rem 1.8rem;font-size:0.88rem;cursor:pointer;">वापस जाएँ</button>
+    </div>
+  </div>
+</div>
+
+<div id="wg-ch-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:10600;overflow-y:auto;background:#060f1e;font-family:'DM Sans',sans-serif;">
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,15,30,0.97);backdrop-filter:blur(8px);padding:1rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:0.58rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.2rem;" id="wg-ch-tag">Why GITA · Chapter</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#FFFFFF;" id="wg-ch-title">Chapter</div>
+    </div>
+    <div style="display:flex;gap:0.6rem;align-items:center;">
+      <div id="wg-ch-progress" style="display:flex;gap:4px;align-items:center;margin-right:0.6rem;"><div class="wg-dot" data-n="1" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(1)"></div><div class="wg-dot" data-n="2" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(2)"></div><div class="wg-dot" data-n="3" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(3)"></div><div class="wg-dot" data-n="4" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(4)"></div><div class="wg-dot" data-n="5" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(5)"></div><div class="wg-dot" data-n="6" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(6)"></div><div class="wg-dot" data-n="7" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(7)"></div><div class="wg-dot" data-n="8" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(8)"></div><div class="wg-dot" data-n="9" style="width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.2);transition:background 0.2s;cursor:pointer;" onclick="openWgChapter(9)"></div></div>
+      <button id="wg-ch-prev" onclick="wgChNav(-1)" style="background:transparent;border:1px solid rgba(212,175,55,0.2);color:rgba(212,175,55,0.6);padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;">← Prev</button>
+      <button id="wg-ch-next" onclick="wgChNav(1)" style="background:transparent;border:1px solid rgba(212,175,55,0.2);color:rgba(212,175,55,0.6);padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;">Next →</button>
+      <button onclick="closeWgChapter()" style="background:transparent;border:1px solid rgba(212,175,55,0.3);color:rgba(212,175,55,0.7);padding:0.4rem 1rem;font-size:0.75rem;cursor:pointer;">✕ Close</button>
+    </div>
+  </div>
+  <div id="wg-ch-body" style="max-width:860px;margin:0 auto;padding:3rem 2rem 5rem;"></div>
+</div>
+
+
+
+<!-- ══════════════════════════════════════════ -->

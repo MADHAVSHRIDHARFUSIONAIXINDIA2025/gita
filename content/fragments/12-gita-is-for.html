@@ -1,0 +1,324 @@
+<!-- ===== GITA IS FOR ===== -->
+<section id="gita-for" style="background:var(--navy);">
+  <div class="section-label">Who GITA Serves</div>
+  <h2 class="section-title reveal">GITA Is <em>For</em> Everyone<br>Who Thinks — or Leads.</h2>
+  <p class="section-desc reveal">Whether you are an individual seeking cognitive growth, an institution building thinking culture, or an organization demanding decision excellence — GITA has a pathway designed for you.</p>
+
+  <!-- Tabs -->
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:2.5rem 0 2rem;justify-content:center;" id="serves-tabs">
+    <button onclick="showServes('individuals')" id="tab-individuals" class="serves-tab active-tab">👤 Individuals</button>
+    <button onclick="showServes('schools')" id="tab-schools" class="serves-tab">🏫 Schools K-12</button>
+    <button onclick="showServes('colleges')" id="tab-colleges" class="serves-tab">🎓 Colleges</button>
+    <button onclick="showServes('corporate')" id="tab-corporate" class="serves-tab">🏢 Corporates & GCCs</button>
+    <button onclick="showServes('msme')" id="tab-msme" class="serves-tab">⚙️ MSMEs</button>
+    <button onclick="showServes('govt')" id="tab-govt" class="serves-tab">🏛️ Govt & Policy</button>
+  </div>
+
+  <!-- ── TAB: INDIVIDUALS ── -->
+  <div id="serves-individuals" class="serves-panel">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+
+      <div class="gita-for-card" onclick="openProfessionalsOverlay()" style="cursor:pointer;">
+        <div class="gita-for-icon">🧠</div>
+        <div class="gita-for-title">Professionals & Executives</div>
+        <div class="gita-for-desc">GCS certification as a career credential. Verified thinking quality — the differentiator that no degree or skill course can replicate.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Personal GCS Score & Certificate</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ LinkedIn Credential Badge</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ TPO Career Growth Program</div>
+        </div>
+        <div class="gita-for-cta">Start Free Audit →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openStudentsOverlay()" style="cursor:pointer;">
+        <div class="gita-for-icon">🎓</div>
+        <div class="gita-for-title">Students</div>
+        <div class="gita-for-desc">Build thinking skills before entering the workforce. GCS-certified graduates enter with a verifiable cognitive edge — before their first interview.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Student GCS Certification</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Merit Scholarship Available</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Campus Ambassador Network</div>
+        </div>
+        <div class="gita-for-cta">Start Free Audit →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openCoachesOverlay()" style="cursor:pointer;">
+        <div class="gita-for-icon">🧘</div>
+        <div class="gita-for-title">Coaches & Consultants</div>
+        <div class="gita-for-desc">License GITA's framework. Become a GITA-certified thinking coach — and offer your clients the world's first standardized cognitive transformation program.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ GITA Practitioner License</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Certified Thinking Coach credential</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Practice Development Support</div>
+        </div>
+        <div class="gita-for-cta">Explore Certification →</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-primary" onclick="openAudit()">Take Free Thinking Audit →</button>
+    </div>
+  </div>
+
+  <!-- ── TAB: SCHOOLS ── -->
+  <div id="serves-schools" class="serves-panel" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+
+      <div class="gita-for-card" onclick="openSchoolBoard('cbse')" style="cursor:pointer;">
+        <div class="gita-for-icon">📚</div>
+        <div class="gita-for-title">CBSE & ICSE Schools</div>
+        <div class="gita-for-desc">TPO Junior integrated with your existing curriculum. No extra burden — thinking embedded into subjects already being taught.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ CBSE / ICSE board-mapped content</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Teacher Certification Program</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Annual School Thinking Index</div>
+        </div>
+        <div class="gita-for-cta">Partnership MOU →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openSchoolBoard('cambridge')" style="cursor:pointer;">
+        <div class="gita-for-icon">🌍</div>
+        <div class="gita-for-title">IB & Cambridge Schools</div>
+        <div class="gita-for-desc">TPO amplifies IB's Theory of Knowledge, Extended Essay and CAS. GCS credential strengthens university applications globally.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ TOK & EE thinking integration</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Global university application edge</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Student GCS Portfolio</div>
+        </div>
+        <div class="gita-for-cta">Partnership MOU →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openSchoolBoard('rbse')" style="cursor:pointer;">
+        <div class="gita-for-icon">📘</div>
+        <div class="gita-for-title">RBSE & State Board Schools</div>
+        <div class="gita-for-desc">Rajasthan और अन्य state board schools के लिए — TPO Junior Hindi-compatible curriculum के साथ। सरकारी स्कूलों में cognitive revolution।</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Hindi medium compatible curriculum</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ RBSE board-mapped content</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Govt school special pricing</div>
+        </div>
+        <div class="gita-for-cta">Partnership MOU →</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-primary" onclick="openMouOverlay('school')">📋 Download MOU & Inquire →</button>
+    </div>
+  </div>
+
+  <!-- ── TAB: COLLEGES ── -->
+  <div id="serves-colleges" class="serves-panel" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+
+      <div class="gita-for-card" onclick="openCollegeOverlay()" style="cursor:pointer;">
+        <div class="gita-for-icon">📖</div>
+        <div class="gita-for-title">Academic Colleges</div>
+        <div class="gita-for-desc">Arts, Science and Commerce colleges building genuine employability. TPO Standard bridges the gap between subject knowledge and cognitive competence.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ NAAC / UGC compatible</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Semester elective or value-add</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ GITA Thinking Practitioner credential</div>
+        </div>
+        <div class="gita-for-cta">Partnership MOU →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openEngOverlay()" style="cursor:pointer;">
+        <div class="gita-for-icon">⚙️</div>
+        <div class="gita-for-title">Engineering & Technical</div>
+        <div class="gita-for-desc">AI is automating the technical. GITA-ARC prepares engineering students for the cognitive demands of an AI-era workplace — before graduation.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ AICTE-compatible program</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ TPO + GITA-ARC combined</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Placement profile enhancement</div>
+        </div>
+        <div class="gita-for-cta">Partnership MOU →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openProfOverlay()" style="cursor:pointer;">
+        <div class="gita-for-icon">👔</div>
+        <div class="gita-for-title">Professional Colleges</div>
+        <div class="gita-for-desc">MBA, Law, Medical and CA programs produce skilled technicians. GITA adds the thinking layer that turns technicians into wise professionals.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Domain-specific case studies</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ CPD hours documentation</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ TPO Advanced credential</div>
+        </div>
+        <div class="gita-for-cta">Partnership MOU →</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-primary" onclick="openMouOverlay('college')">📋 Download MOU & Inquire →</button>
+    </div>
+  </div>
+
+  <!-- ── TAB: CORPORATES ── -->
+  <div id="serves-corporate" class="serves-panel" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+
+      <div class="gita-for-card" onclick="openServesDetail('mncs-gccs')" style="cursor:pointer;">
+        <div class="gita-for-icon">🌐</div>
+        <div class="gita-for-title">MNCs & GCCs</div>
+        <div class="gita-for-desc">Global Capability Centers in India's tier-2 cities need more than technical talent. GITA builds the cognitive quality that global roles demand.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Org-level GCS Cognitive Score</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Leadership thinking assessment</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Annual Cognitive Health Report</div>
+        </div>
+        <div class="gita-for-cta">Explore →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openServesDetail('large-corporates')" style="cursor:pointer;">
+        <div class="gita-for-icon">🏭</div>
+        <div class="gita-for-title">Large Indian Corporates</div>
+        <div class="gita-for-desc">Build cognitive capital as a strategic competitive advantage. GITA-certified thinking teams consistently outperform on decision quality and innovation.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Team TPO programs</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Decision quality benchmarking</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ GITA-certified L&D integration</div>
+        </div>
+        <div class="gita-for-cta">Explore →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openServesDetail('startups')" style="cursor:pointer;">
+        <div class="gita-for-icon">🚀</div>
+        <div class="gita-for-title">Startups & Innovation Labs</div>
+        <div class="gita-for-desc">Thinking quality drives startup success. GCS-certified founding teams make better decisions, attract stronger talent, and build more resilient ventures.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Founder GCS Certification</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Innovation Thinking Sprint</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Investor-ready cognitive report</div>
+        </div>
+        <div class="gita-for-cta">Explore →</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-primary" onclick="openAcademyOverlay('corporate')">Request a Corporate Proposal →</button>
+    </div>
+  </div>
+
+  <!-- ── TAB: MSME ── -->
+  <div id="serves-msme" class="serves-panel" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+
+      <div class="gita-for-card" onclick="openServesDetail('msme-sector')" style="cursor:pointer;">
+        <div class="gita-for-icon">⚙️</div>
+        <div class="gita-for-title">MSME Sector</div>
+        <div class="gita-for-desc">Affordable, high-impact thinking audit and certification for small and medium enterprises. Special MSME pricing. Big-company cognitive quality at MSME budgets.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ MSME Cognitive Health Certificate</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Team Decision Quality Audit</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Affordable TPO Workshop</div>
+        </div>
+        <div class="gita-for-cta">Start Free Audit →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openServesDetail('industry-associations')" style="cursor:pointer;">
+        <div class="gita-for-icon">🤝</div>
+        <div class="gita-for-title">Industry Associations</div>
+        <div class="gita-for-desc">Sector-wide cognitive benchmarks. GITA partners with FICCI, CII, ASSOCHAM chapters for national MSME cognitive uplift programs.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Sector Cognitive Benchmark Report</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Bulk certification programs</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Annual MSME Thinking Summit</div>
+        </div>
+        <div class="gita-for-cta">Discuss Partnership →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openServesDetail('entrepreneur-networks')" style="cursor:pointer;">
+        <div class="gita-for-icon">📈</div>
+        <div class="gita-for-title">Entrepreneur Networks</div>
+        <div class="gita-for-desc">Thinking quality as the growth differentiator. GITA works with accelerators, incubators, and entrepreneur networks to build cognitive capital from the ground up.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Entrepreneur GCS Certification</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Cohort TPO Programs</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Mentor Network Access</div>
+        </div>
+        <div class="gita-for-cta">Start Free Audit →</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-primary" onclick="openAudit()">Take Free Thinking Audit →</button>
+    </div>
+  </div>
+
+  <!-- ── TAB: GOVT & POLICY ── -->
+  <div id="serves-govt" class="serves-panel" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+
+      <div class="gita-for-card" onclick="openServesDetail('government')" style="cursor:pointer;">
+        <div class="gita-for-icon">🏛️</div>
+        <div class="gita-for-title">Government & Policy Bodies</div>
+        <div class="gita-for-desc">Governance cognition assessment. The quality of public decisions is a function of the thinking quality of decision-makers. GITA measures and builds both.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Governance Cognition Audit</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Policy Decision Quality Assessment</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ National Cognitive Index contribution</div>
+        </div>
+        <div class="gita-for-cta">Discuss Partnership →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openServesDetail('ngos')" style="cursor:pointer;">
+        <div class="gita-for-icon">🌿</div>
+        <div class="gita-for-title">NGOs & Think Tanks</div>
+        <div class="gita-for-desc">Policy thinking audit. Civic reasoning programs for social impact organizations making complex, high-stakes decisions with limited resources.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Policy Thinking Quality Audit</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Civic Reasoning Certification</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Impact Thinking Programs</div>
+        </div>
+        <div class="gita-for-cta">Discuss Partnership →</div>
+      </div>
+
+      <div class="gita-for-card" onclick="openServesDetail('political-orgs')" style="cursor:pointer;">
+        <div class="gita-for-icon">🗳️</div>
+        <div class="gita-for-title">Political Organizations</div>
+        <div class="gita-for-desc">Decision quality for political leadership. Ideology-neutral cognitive excellence for leaders committed to better public service and more effective governance.</div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;margin:0.8rem 0;">
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Leadership Thinking Assessment</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Strategic Decision Quality</div>
+          <div style="font-size:0.72rem;color:#D4DFF0;">✦ Public Communication Thinking</div>
+        </div>
+        <div class="gita-for-cta">Discuss Partnership →</div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-primary" onclick="openAudit()">Start with a Free Audit →</button>
+    </div>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="mou-cta reveal" style="margin-top:3rem;">
+    <div style="position:relative;z-index:1;text-align:center;">
+      <div class="section-label" style="justify-content:center;">Become a Partner</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:0.8rem;">Ready to Elevate Cognitive Standards<br>in Your Organization?</h3>
+      <p style="color:#D4DFF0;margin-bottom:2rem;font-size:0.9rem;">MOU tiers available: Associate · Affiliate · Strategic · Global</p>
+      <button class="btn-primary" onclick="openMouOverlay('school')" style="margin:0.3rem;">📋 Download MOU & Partner →</button>
+      <button onclick="openAudit()" style="background:transparent;border:1px solid rgba(232,200,122,0.4);color:#E8C87A;padding:0.85rem 1.8rem;font-size:0.85rem;cursor:pointer;margin:0.3rem;">Start Free Audit →</button>
+    </div>
+  </div>
+
+</section>
+
+
+
+<style>
+.serves-tab {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #D4DFF0;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+.serves-tab:hover { border-color: rgba(232,200,122,0.4); color: #E8C87A; }
+.serves-tab.active-tab { background: rgba(232,200,122,0.1); border-color: rgba(232,200,122,0.5); color: #E8C87A; }
+</style>
+
+<div class="divider"></div>

@@ -1,0 +1,187 @@
+[
+  {
+    "file": "00-preamble.html",
+    "slug": "preamble",
+    "comment": "Before first section marker (cursor, early overlays, etc.)"
+  },
+  {
+    "file": "01-university-reference-overlay.html",
+    "slug": "university-reference-overlay",
+    "comment": "===== UNIVERSITY REFERENCE OVERLAY ====="
+  },
+  {
+    "file": "02-nav.html",
+    "slug": "nav",
+    "comment": "===== NAV ====="
+  },
+  {
+    "file": "03-mega-menu-panel.html",
+    "slug": "mega-menu-panel",
+    "comment": "===== MEGA MENU PANEL ====="
+  },
+  {
+    "file": "04-hero.html",
+    "slug": "hero",
+    "comment": "===== HERO ====="
+  },
+  {
+    "file": "05-dual-identity.html",
+    "slug": "dual-identity",
+    "comment": "===== DUAL IDENTITY ====="
+  },
+  {
+    "file": "06-why-gita-in-ai-era.html",
+    "slug": "why-gita-in-ai-era",
+    "comment": "===== WHY GITA IN AI ERA ====="
+  },
+  {
+    "file": "07-thinking-audit-overview.html",
+    "slug": "thinking-audit-overview",
+    "comment": "===== THINKING AUDIT OVERVIEW ====="
+  },
+  {
+    "file": "08-tpo.html",
+    "slug": "tpo",
+    "comment": "===== TPO ====="
+  },
+  {
+    "file": "09-tpo.html",
+    "slug": "tpo",
+    "comment": "===== TPO ====="
+  },
+  {
+    "file": "10-thinking-academy-overview.html",
+    "slug": "thinking-academy-overview",
+    "comment": "===== THINKING ACADEMY OVERVIEW ====="
+  },
+  {
+    "file": "11-research.html",
+    "slug": "research",
+    "comment": "===== RESEARCH ====="
+  },
+  {
+    "file": "12-gita-is-for.html",
+    "slug": "gita-is-for",
+    "comment": "===== GITA IS FOR ====="
+  },
+  {
+    "file": "13-services-fees.html",
+    "slug": "services-fees",
+    "comment": "===== SERVICES & FEES ====="
+  },
+  {
+    "file": "14-free-audit.html",
+    "slug": "free-audit",
+    "comment": "===== FREE AUDIT ====="
+  },
+  {
+    "file": "15-login-popup.html",
+    "slug": "login-popup",
+    "comment": "===== LOGIN POPUP ====="
+  },
+  {
+    "file": "16-footer.html",
+    "slug": "footer",
+    "comment": "===== FOOTER ====="
+  },
+  {
+    "file": "17-detail-modal.html",
+    "slug": "detail-modal",
+    "comment": "===== DETAIL MODAL ====="
+  },
+  {
+    "file": "18-contact-overlay.html",
+    "slug": "contact-overlay",
+    "comment": "===== CONTACT OVERLAY ====="
+  },
+  {
+    "file": "19-vision-mission-overlay.html",
+    "slug": "vision-mission-overlay",
+    "comment": "===== VISION MISSION OVERLAY ====="
+  },
+  {
+    "file": "20-vision-mission-overlay.html",
+    "slug": "vision-mission-overlay",
+    "comment": "===== VISION MISSION OVERLAY ====="
+  },
+  {
+    "file": "21-thinking-academy-6-component-overlays.html",
+    "slug": "thinking-academy-6-component-overlays",
+    "comment": "===== THINKING ACADEMY — 6 COMPONENT OVERLAYS ====="
+  },
+  {
+    "file": "22-board-curriculum-overlays.html",
+    "slug": "board-curriculum-overlays",
+    "comment": "===== BOARD CURRICULUM OVERLAYS ======"
+  },
+  {
+    "file": "23-educational-institution-overlays.html",
+    "slug": "educational-institution-overlays",
+    "comment": "===== EDUCATIONAL INSTITUTION OVERLAYS ======="
+  },
+  {
+    "file": "24-coaches-consultants-overlay.html",
+    "slug": "coaches-consultants-overlay",
+    "comment": "===== COACHES & CONSULTANTS OVERLAY ====="
+  },
+  {
+    "file": "25-students-overlay.html",
+    "slug": "students-overlay",
+    "comment": "===== STUDENTS OVERLAY ====="
+  },
+  {
+    "file": "26-professionals-executives-overlay.html",
+    "slug": "professionals-executives-overlay",
+    "comment": "===== PROFESSIONALS & EXECUTIVES OVERLAY ====="
+  },
+  {
+    "file": "27-professional-colleges-overlay.html",
+    "slug": "professional-colleges-overlay",
+    "comment": "===== PROFESSIONAL COLLEGES OVERLAY ====="
+  },
+  {
+    "file": "28-gita-arc-framework-overlays.html",
+    "slug": "gita-arc-framework-overlays",
+    "comment": "===== GITA-ARC FRAMEWORK OVERLAYS ====="
+  },
+  {
+    "file": "29-thinking-audit-6-component-overlays.html",
+    "slug": "thinking-audit-6-component-overlays",
+    "comment": "===== THINKING AUDIT — 6 COMPONENT OVERLAYS ====="
+  },
+  {
+    "file": "30-local-champion-syndrome-overlay.html",
+    "slug": "local-champion-syndrome-overlay",
+    "comment": "===== LOCAL CHAMPION SYNDROME OVERLAY ====="
+  },
+  {
+    "file": "31-why-gita-chapter-overlays.html",
+    "slug": "why-gita-chapter-overlays",
+    "comment": "===== WHY GITA CHAPTER OVERLAYS ======"
+  },
+  {
+    "file": "32-thinking-fundamentals-overlay.html",
+    "slug": "thinking-fundamentals-overlay",
+    "comment": "===== THINKING FUNDAMENTALS OVERLAY ======"
+  },
+  {
+    "file": "33-thinking-fundamentals-article-reader.html",
+    "slug": "thinking-fundamentals-article-reader",
+    "comment": "===== THINKING FUNDAMENTALS ARTICLE READER ====="
+  },
+  {
+    "file": "34-mou-inquiry-overlay.html",
+    "slug": "mou-inquiry-overlay",
+    "comment": "======= MOU + INQUIRY OVERLAY ============"
+  },
+  {
+    "file": "35-who-gita-serves-detail-overlay.html",
+    "slug": "who-gita-serves-detail-overlay",
+    "comment": "======= WHO GITA SERVES — DETAIL OVERLAY ======="
+  },
+  {
+    "file": "36-academic-colleges-overlay.html",
+    "slug": "academic-colleges-overlay",
+    "comment": "===== ACADEMIC COLLEGES OVERLAY ====="
+  }
+]

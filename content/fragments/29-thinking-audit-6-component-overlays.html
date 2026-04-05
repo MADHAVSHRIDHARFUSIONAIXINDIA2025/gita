@@ -1,0 +1,309 @@
+<!-- ===== THINKING AUDIT — 6 COMPONENT OVERLAYS ===== -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<style>
+/* Shared Audit Overlay — gold theme */
+.auo-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 8000;
+  overflow-y: auto; background: #060f1e;
+  font-family: 'DM Sans', sans-serif;
+}
+.auo-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(6,15,30,0.97);
+  backdrop-filter: blur(8px);
+  padding: 1rem 2.5rem;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.auo-tag { font-size:0.58rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.2rem; }
+.auo-htitle { font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--white); }
+
+.auo-back {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.25);
+  color: #8A97B8;
+  font-size: 0.72rem;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.auo-back:hover { border-color: #C9A84C; color: #C9A84C; }
+
+.auo-close {
+  background:transparent;border:1px solid rgba(212,175,55,0.3);
+  color:rgba(212,175,55,0.7);padding:0.45rem 1.1rem;
+  font-size:0.75rem;cursor:pointer;transition:all 0.25s;
+}
+.auo-close:hover { border-color:var(--gold);color:var(--gold); }
+.auo-body { max-width:960px;margin:0 auto;padding:3rem 2rem 5rem; }
+.auo-hero-tag { font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem; }
+.auo-h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:1rem; }
+.auo-h1 em { color:var(--gold);font-style:italic; }
+.auo-desc { font-size:0.9rem;color:#D4DFF0;max-width:620px;line-height:1.85;margin-bottom:2.5rem; }
+.auo-quote { font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--gold);border-left:2px solid var(--gold);padding-left:1.2rem;margin-bottom:2rem;line-height:1.65; }
+.auo-sec { font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);margin:2.5rem 0 1.2rem;border-bottom:1px solid var(--border);padding-bottom:0.6rem; }
+.auo-grid2 { display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0; }
+.auo-grid3 { display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0; }
+.auo-card { background:rgba(212,175,55,0.04);border:1px solid rgba(212,175,55,0.12);padding:1.3rem 1.4rem; }
+.auo-card-num { font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(212,175,55,0.2);font-weight:700;margin-bottom:0.5rem;line-height:1; }
+.auo-card-title { font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white);margin-bottom:0.4rem; }
+.auo-card-sub { font-size:0.7rem;color:var(--gold);letter-spacing:0.06em;margin-bottom:0.5rem; }
+.auo-card-desc { font-size:0.78rem;color:#D4DFF0;line-height:1.65; }
+.auo-highlight { background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);padding:1.2rem 1.5rem;margin:1.5rem 0; }
+.auo-highlight-label { font-size:0.62rem;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem; }
+.auo-highlight p { font-size:0.84rem;color:var(--white);line-height:1.78; }
+.auo-bottom { text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border); }
+.auo-btn { background:var(--gold);color:var(--navy);border:none;padding:0.9rem 2.2rem;font-size:0.85rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;margin:0.3rem;transition:all 0.25s; }
+.auo-btn:hover { background:var(--gold-light); }
+.auo-btn.outline { background:transparent;border:1px solid var(--border);color:#D4DFF0; }
+.auo-btn.outline:hover { border-color:var(--gold);color:var(--gold); }
+@media(max-width:640px){ .auo-grid2,.auo-grid3{ grid-template-columns:1fr; } .auo-body{ padding:2rem 1rem 3rem; } }
+</style>
+<!-- ── AUDIT OVERLAY PANELS (13 cards) ── -->
+
+<div id="auo-overlay-why" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 01</div><div class="auo-htitle">Thinking Audit क्यों ज़रूरी है?</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('why')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('why')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"Nokia, Yahoo, Byju's — सबके पास सब कुछ था। Thinking Audit नहीं था।"</p>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;margin:1.2rem 0;">
+      <div style="padding:0.9rem;background:rgba(255,0,0,0.04);border-left:3px solid rgba(255,80,80,0.4);"><strong style="color:#fff;font-size:0.82rem;">Nokia — 40% Market Share → 0</strong><p style="font-size:0.75rem;color:#D4DFF0;margin:0.3rem 0 0;">Confirmation bias ने company डुबोई। Smartphone revolution देख रहे थे — audit नहीं था।</p></div>
+      <div style="padding:0.9rem;background:rgba(255,0,0,0.04);border-left:3px solid rgba(255,80,80,0.4);"><strong style="color:#fff;font-size:0.82rem;">Yahoo — Google को $1M में खरीद सकते थे</strong><p style="font-size:0.75rem;color:#D4DFF0;margin:0.3rem 0 0;">Decision quality audit zero था। मौका सामने था — thinking failure ने गँवाया।</p></div>
+      <div style="padding:0.9rem;background:rgba(255,0,0,0.04);border-left:3px solid rgba(255,80,80,0.4);"><strong style="color:#fff;font-size:0.82rem;">Byju's — ₹60,000 Cr → Bankruptcy</strong><p style="font-size:0.75rem;color:#D4DFF0;margin:0.3rem 0 0;">Systemic thinking और foresight audit missing था। Fastest unicorn से fastest collapse।</p></div>
+    </div>
+    <p style="font-size:0.78rem;color:#D4DFF0;line-height:1.8;">आपके blind spots कहाँ हैं? आपके decisions किस bias से drive होते हैं? GCS Score क्या है? — Thinking Audit यही बताता है।</p>
+    <button onclick="openAudit()" style="margin-top:1.2rem;background:#C9A84C;color:#0A0E1A;border:none;padding:0.8rem 1.6rem;font-size:0.8rem;font-weight:700;cursor:pointer;width:100%;">Free Audit शुरू करें →</button>
+  </div>
+</div>
+
+<div id="auo-overlay-parameters" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 02</div><div class="auo-htitle">Thinking Audit के 8 Parameters</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('parameters')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('parameters')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"क्या measure होता है — और क्यों"</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-top:1rem;">
+      <div style="padding:0.8rem;background:rgba(74,144,226,0.08);border-top:2px solid #4A90E2;"><div style="font-size:0.6rem;color:#4A90E2;font-weight:700;letter-spacing:0.1em;">P1</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Analytical Thinking</div><div style="font-size:0.7rem;color:#D4DFF0;">Data को तोड़कर देखना, logical conclusions।</div></div>
+      <div style="padding:0.8rem;background:rgba(123,108,246,0.08);border-top:2px solid #7B6CF6;"><div style="font-size:0.6rem;color:#7B6CF6;font-weight:700;letter-spacing:0.1em;">P2</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Systems Thinking</div><div style="font-size:0.7rem;color:#D4DFF0;">Interconnections, second-order effects।</div></div>
+      <div style="padding:0.8rem;background:rgba(80,200,120,0.08);border-top:2px solid #50C878;"><div style="font-size:0.6rem;color:#50C878;font-weight:700;letter-spacing:0.1em;">P3</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Decision Quality</div><div style="font-size:0.7rem;color:#D4DFF0;">Uncertainty में choices, risk calibration।</div></div>
+      <div style="padding:0.8rem;background:rgba(255,123,84,0.08);border-top:2px solid #FF7B54;"><div style="font-size:0.6rem;color:#FF7B54;font-weight:700;letter-spacing:0.1em;">P4</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Bias Awareness</div><div style="font-size:0.7rem;color:#D4DFF0;">Confirmation bias, anchoring, patterns।</div></div>
+      <div style="padding:0.8rem;background:rgba(255,107,157,0.08);border-top:2px solid #FF6B9D;"><div style="font-size:0.6rem;color:#FF6B9D;font-weight:700;letter-spacing:0.1em;">P5</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Foresight Thinking</div><div style="font-size:0.7rem;color:#D4DFF0;">Scenarios anticipate, weak signals।</div></div>
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.08);border-top:2px solid #C9A84C;"><div style="font-size:0.6rem;color:#C9A84C;font-weight:700;letter-spacing:0.1em;">P6</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Creative Thinking</div><div style="font-size:0.7rem;color:#D4DFF0;">Novel connections, divergent thinking।</div></div>
+      <div style="padding:0.8rem;background:rgba(74,144,226,0.08);border-top:2px solid #4A90E2;"><div style="font-size:0.6rem;color:#4A90E2;font-weight:700;letter-spacing:0.1em;">P7</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Critical Thinking</div><div style="font-size:0.7rem;color:#D4DFF0;">Arguments evaluate, assumptions challenge।</div></div>
+      <div style="padding:0.8rem;background:rgba(123,108,246,0.08);border-top:2px solid #7B6CF6;"><div style="font-size:0.6rem;color:#7B6CF6;font-weight:700;letter-spacing:0.1em;">P8</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Meta-Cognition</div><div style="font-size:0.7rem;color:#D4DFF0;">Thinking about thinking — apex skill।</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-process" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 03</div><div class="auo-htitle">Audit की प्रक्रिया — Step by Step</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('process')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('process')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"7 मिनट में complete — क्या होता है?"</p>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+      <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.9rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:1.4rem;">📝</div><div><div style="font-size:0.65rem;color:#C9A84C;font-weight:700;letter-spacing:0.1em;">STEP 1</div><div style="font-size:0.82rem;font-weight:600;color:#fff;">Cognitive Profile</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.2rem;">3 basic questions — background, role, thinking style।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.9rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:1.4rem;">🧠</div><div><div style="font-size:0.65rem;color:#C9A84C;font-weight:700;letter-spacing:0.1em;">STEP 2</div><div style="font-size:0.82rem;font-weight:600;color:#fff;">20 Scenario Questions</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.2rem;">Real-world cognitive challenges। कोई right/wrong answer नहीं।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.9rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:1.4rem;">📊</div><div><div style="font-size:0.65rem;color:#C9A84C;font-weight:700;letter-spacing:0.1em;">STEP 3</div><div style="font-size:0.82rem;font-weight:600;color:#fff;">GCS Score</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.2rem;">0–1000 score, 8 dimensions breakdown, percentile ranking।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.9rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:1.4rem;">📋</div><div><div style="font-size:0.65rem;color:#C9A84C;font-weight:700;letter-spacing:0.1em;">STEP 4</div><div style="font-size:0.82rem;font-weight:600;color:#fff;">Instant Report</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.2rem;">Strengths, blind spots, personalised development recommendations।</div></div></div>
+    </div>
+    <button onclick="openAudit()" style="margin-top:1.2rem;background:#C9A84C;color:#0A0E1A;border:none;padding:0.8rem 1.6rem;font-size:0.8rem;font-weight:700;cursor:pointer;width:100%;">अभी शुरू करें →</button>
+  </div>
+</div>
+
+<div id="auo-overlay-gcs-score" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 04</div><div class="auo-htitle">GCS Score — 0 से 1000</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('gcs-score')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('gcs-score')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"आपका score क्या बताता है?"</p>
+    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:1rem;">
+      <div style="display:flex;gap:1rem;align-items:center;padding:0.8rem;background:rgba(150,150,150,0.05);border-left:3px solid #555;"><div style="min-width:80px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#999;">0–300</div><div><div style="font-size:0.8rem;font-weight:600;color:#ccc;">Foundational</div><div style="font-size:0.7rem;color:#8A97B8;">Basic cognitive awareness। Significant development needed।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:center;padding:0.8rem;background:rgba(74,144,226,0.05);border-left:3px solid #4A90E2;"><div style="min-width:80px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#4A90E2;">301–500</div><div><div style="font-size:0.8rem;font-weight:600;color:#fff;">Developing</div><div style="font-size:0.7rem;color:#D4DFF0;">Emerging skills। Some parameters strong।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:center;padding:0.8rem;background:rgba(80,200,120,0.05);border-left:3px solid #50C878;"><div style="min-width:80px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#50C878;">501–700</div><div><div style="font-size:0.8rem;font-weight:600;color:#fff;">Proficient</div><div style="font-size:0.7rem;color:#D4DFF0;">Solid foundation। Above-average thinking quality।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:center;padding:0.8rem;background:rgba(201,168,76,0.05);border-left:3px solid #C9A84C;"><div style="min-width:80px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#C9A84C;">701–850</div><div><div style="font-size:0.8rem;font-weight:600;color:#fff;">Advanced</div><div style="font-size:0.7rem;color:#D4DFF0;">High performance। Leadership-level thinking।</div></div></div>
+      <div style="display:flex;gap:1rem;align-items:center;padding:0.8rem;background:rgba(255,215,0,0.05);border-left:3px solid gold;"><div style="min-width:80px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:gold;">851–1000</div><div><div style="font-size:0.8rem;font-weight:600;color:#fff;">Elite</div><div style="font-size:0.7rem;color:#D4DFF0;">Top 1% globally। Exemplary across all 8 parameters।</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-individual" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 05</div><div class="auo-htitle">Individual Thinking Audit</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('individual')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('individual')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"Students, Professionals, Leaders — सबके लिए अलग"</p>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+      <div style="padding:1rem;background:rgba(74,144,226,0.06);border:1px solid rgba(74,144,226,0.15);"><div style="font-size:1.2rem;margin-bottom:0.4rem;">🎓</div><div style="font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:0.3rem;">Students</div><div style="font-size:0.73rem;color:#D4DFF0;line-height:1.7;">Career decisions, placement readiness, exam strategy, future-proof cognitive skills।</div></div>
+      <div style="padding:1rem;background:rgba(80,200,120,0.06);border:1px solid rgba(80,200,120,0.15);"><div style="font-size:1.2rem;margin-bottom:0.4rem;">💼</div><div style="font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:0.3rem;">Professionals</div><div style="font-size:0.73rem;color:#D4DFF0;line-height:1.7;">Career advancement, GCS Certificate as differentiation, AI-era thinking skills।</div></div>
+      <div style="padding:1rem;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.15);"><div style="font-size:1.2rem;margin-bottom:0.4rem;">👑</div><div style="font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:0.3rem;">Leaders & Executives</div><div style="font-size:0.73rem;color:#D4DFF0;line-height:1.7;">High-stakes decisions, strategic foresight, team thinking dynamics।</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-org" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 06</div><div class="auo-htitle">Organizational Thinking Audit</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('org')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('org')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"Collective thinking health — Companies, Institutions, Governments"</p>
+    <p style="font-size:0.82rem;color:#D4DFF0;line-height:1.8;margin-top:1rem;">Organisations fail not because of bad strategy — but because of poor collective thinking. Our Organisational Audit maps:</p>
+    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.8rem;">
+      <div style="display:flex;gap:0.6rem;align-items:flex-start;"><div style="color:#C9A84C;">✓</div><div style="font-size:0.78rem;color:#D4DFF0;">Team cognitive diversity mapping</div></div>
+      <div style="display:flex;gap:0.6rem;align-items:flex-start;"><div style="color:#C9A84C;">✓</div><div style="font-size:0.78rem;color:#D4DFF0;">Decision-making bottlenecks identification</div></div>
+      <div style="display:flex;gap:0.6rem;align-items:flex-start;"><div style="color:#C9A84C;">✓</div><div style="font-size:0.78rem;color:#D4DFF0;">Groupthink pattern detection</div></div>
+      <div style="display:flex;gap:0.6rem;align-items:flex-start;"><div style="color:#C9A84C;">✓</div><div style="font-size:0.78rem;color:#D4DFF0;">Leadership thinking gaps report</div></div>
+      <div style="display:flex;gap:0.6rem;align-items:flex-start;"><div style="color:#C9A84C;">✓</div><div style="font-size:0.78rem;color:#D4DFF0;">Organisational Cognitive Health Index</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-benefits" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 07</div><div class="auo-htitle">Thinking Audit के फायदे</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('benefits')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('benefits')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"जो लोग audit कराते हैं — उन्हें क्या मिलता है"</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-top:1rem;">
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);"><div style="color:#C9A84C;font-size:0.9rem;">✓</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Self-Awareness</div><div style="font-size:0.7rem;color:#D4DFF0;">Cognitive strengths और blind spots का clear map।</div></div>
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);"><div style="color:#C9A84C;font-size:0.9rem;">✓</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">GCS Credential</div><div style="font-size:0.7rem;color:#D4DFF0;">Verifiable certificate — LinkedIn पर।</div></div>
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);"><div style="color:#C9A84C;font-size:0.9rem;">✓</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Development Path</div><div style="font-size:0.7rem;color:#D4DFF0;">Personalized roadmap — exactly कहाँ improve करें।</div></div>
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);"><div style="color:#C9A84C;font-size:0.9rem;">✓</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Decision Quality</div><div style="font-size:0.7rem;color:#D4DFF0;">Better decisions in career, business, life।</div></div>
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);"><div style="color:#C9A84C;font-size:0.9rem;">✓</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">AI-Era Readiness</div><div style="font-size:0.7rem;color:#D4DFF0;">AI के साथ thinking कितनी effective है।</div></div>
+      <div style="padding:0.8rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);"><div style="color:#C9A84C;font-size:0.9rem;">✓</div><div style="font-size:0.8rem;font-weight:600;color:#fff;margin:0.2rem 0;">Global Benchmark</div><div style="font-size:0.7rem;color:#D4DFF0;">Global percentile में position।</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-cost" class="auo-overlay">
+  <div class="auo-header" style="border-bottom:1px solid rgba(255,80,80,0.15);">
+    <div><div class="auo-tag" style="color:#ff8080;">Institute Wing · Card 08</div><div class="auo-htitle">Audit न कराने की कीमत</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('cost')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('cost')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p style="font-size:0.82rem;color:#ffb3b3;font-style:italic;padding:0.8rem;background:rgba(255,0,0,0.05);border:1px solid rgba(255,80,80,0.2);margin-bottom:1rem;">"We didn't do anything wrong, but somehow we lost." — Nokia CEO</p>
+    <div style="display:flex;flex-direction:column;gap:0.6rem;">
+      <div style="padding:0.8rem;border-left:2px solid rgba(255,80,80,0.4);"><div style="font-size:0.78rem;font-weight:600;color:#ff8080;">Confirmation Bias unchecked</div><div style="font-size:0.7rem;color:#D4DFF0;margin-top:0.2rem;">Nokia को पता था smartphones आ रहे हैं — leadership ने ignore किया।</div></div>
+      <div style="padding:0.8rem;border-left:2px solid rgba(255,80,80,0.4);"><div style="font-size:0.78rem;font-weight:600;color:#ff8080;">Groupthink unchallenged</div><div style="font-size:0.7rem;color:#D4DFF0;margin-top:0.2rem;">Byju's board में कोई decision challenge नहीं कर पाया।</div></div>
+      <div style="padding:0.8rem;border-left:2px solid rgba(255,80,80,0.4);"><div style="font-size:0.78rem;font-weight:600;color:#ff8080;">Foresight failure</div><div style="font-size:0.7rem;color:#D4DFF0;margin-top:0.2rem;">Kodak ने digital camera invent किया — future नहीं देखा।</div></div>
+      <div style="padding:0.8rem;border-left:2px solid rgba(255,80,80,0.4);"><div style="font-size:0.78rem;font-weight:600;color:#ff8080;">Decision quality gap</div><div style="font-size:0.7rem;color:#D4DFF0;margin-top:0.2rem;">Yahoo ने Google को $1M में खरीदने का मौका छोड़ा।</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-reports" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 09</div><div class="auo-htitle">Reports & Certification</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('reports')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('reports')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"Audit के बाद आपको क्या मिलता है?"</p>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+      <div style="padding:1rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);text-align:center;"><div style="font-size:1.4rem;margin-bottom:0.4rem;">📄</div><div style="font-size:0.85rem;font-weight:700;color:#C9A84C;">Free Report</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.3rem;line-height:1.6;">GCS Score + 8 parameter breakdown + top 3 blind spots। Instant।</div></div>
+      <div style="padding:1rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.2);text-align:center;"><div style="font-size:1.4rem;margin-bottom:0.4rem;">🏆</div><div style="font-size:0.85rem;font-weight:700;color:#C9A84C;">Certified Report</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.3rem;line-height:1.6;">20-page profile + blockchain certificate + GCS Registry listing।</div></div>
+      <div style="padding:1rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);text-align:center;"><div style="font-size:1.4rem;margin-bottom:0.4rem;">🏢</div><div style="font-size:0.85rem;font-weight:700;color:#C9A84C;">Enterprise Report</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.3rem;line-height:1.6;">Team dashboard + collective blind spots + leadership recommendations।</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-nci" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 10</div><div class="auo-htitle">National Cognitive Index (NCI)</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('nci')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('nci')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"India का पहला country-level thinking benchmark"</p>
+    <p style="font-size:0.82rem;color:#D4DFF0;line-height:1.8;margin-top:1rem;">GDP measures economic output। HDI measures human development। <strong style="color:#fff;">NCI measures the thinking quality of a nation's people</strong> — the missing metric. India's NCI will benchmark thinking quality across states, age groups, and professions — creating data-driven policy for cognitive development.</p>
+  </div>
+</div>
+
+<div id="auo-overlay-pricing" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 11</div><div class="auo-htitle">Audit Levels & Pricing</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('pricing')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('pricing')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"Free से Enterprise तक — 5 levels"</p>
+    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:1rem;">
+      <div style="display:flex;align-items:center;gap:1rem;padding:0.8rem;background:rgba(80,200,120,0.05);border:1px solid rgba(80,200,120,0.15);"><div style="min-width:70px;font-size:0.8rem;font-weight:700;color:#50C878;">L1 — Free</div><div style="flex:1;font-size:0.75rem;color:#D4DFF0;">20Q audit + GCS Score + basic report।</div><div style="font-weight:700;color:#50C878;font-size:0.8rem;">₹0</div></div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:0.8rem;background:rgba(74,144,226,0.05);border:1px solid rgba(74,144,226,0.15);"><div style="min-width:70px;font-size:0.8rem;font-weight:700;color:#4A90E2;">L2 — Basic</div><div style="flex:1;font-size:0.75rem;color:#D4DFF0;">Full 8-parameter report + blind spot analysis।</div><div style="font-weight:700;color:#4A90E2;font-size:0.8rem;">₹1,500</div></div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:0.8rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);position:relative;"><div style="position:absolute;top:-1px;right:8px;background:#C9A84C;color:#0A0E1A;font-size:0.5rem;font-weight:700;padding:0.1rem 0.4rem;">POPULAR</div><div style="min-width:70px;font-size:0.8rem;font-weight:700;color:#C9A84C;">L3 — Pro</div><div style="flex:1;font-size:0.75rem;color:#D4DFF0;">20-page + blockchain cert + 1 consultation।</div><div style="font-weight:700;color:#C9A84C;font-size:0.8rem;">₹2,999+</div></div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:0.8rem;background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.15);"><div style="min-width:70px;font-size:0.8rem;font-weight:700;color:gold;">L4 — Exec</div><div style="flex:1;font-size:0.75rem;color:#D4DFF0;">Executive profile + 3 coaching sessions।</div><div style="font-weight:700;color:gold;font-size:0.8rem;">₹14,999+</div></div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:0.8rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);"><div style="min-width:70px;font-size:0.8rem;font-weight:700;color:#fff;">L5 — Org</div><div style="flex:1;font-size:0.75rem;color:#D4DFF0;">Full org audit + team dashboard।</div><div style="font-weight:700;color:#fff;font-size:0.8rem;">₹75K–5L</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-training" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 12</div><div class="auo-htitle">Thinking Auditor Training</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('training')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('training')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"ATA · CTA · MTA — Auditor बनें"</p>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+      <div style="padding:1rem;background:rgba(74,144,226,0.05);border:1px solid rgba(74,144,226,0.15);"><div style="font-size:0.6rem;color:#4A90E2;font-weight:700;letter-spacing:0.1em;">LEVEL 1</div><div style="font-size:0.88rem;font-weight:700;color:#fff;">ATA — Associate Thinking Auditor</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.3rem;line-height:1.5;">40 hours · Individual audits · Basic assessment tools · ₹9,999–14,999</div></div>
+      <div style="padding:1rem;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);"><div style="font-size:0.6rem;color:#C9A84C;font-weight:700;letter-spacing:0.1em;">LEVEL 2</div><div style="font-size:0.88rem;font-weight:700;color:#fff;">CTA — Certified Thinking Auditor</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.3rem;line-height:1.5;">120 hours · Org audits · Training delivery · GITA partner · ₹29,999–49,999</div></div>
+      <div style="padding:1rem;background:rgba(123,108,246,0.05);border:1px solid rgba(123,108,246,0.15);"><div style="font-size:0.6rem;color:#7B6CF6;font-weight:700;letter-spacing:0.1em;">LEVEL 3</div><div style="font-size:0.88rem;font-weight:700;color:#fff;">MTA — Master Thinking Auditor</div><div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.3rem;line-height:1.5;">300 hours · National programs · Research · Faculty status · ₹99,999+</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="auo-overlay-partner" class="auo-overlay">
+  <div class="auo-header">
+    <div><div class="auo-tag">Institute Wing · Card 13</div><div class="auo-htitle">Partner · Franchise · License</div></div>
+    <button class="auo-back" onclick="backToAuditMenu('partner')">← Back</button>
+    <button class="auo-close" onclick="closeAuditOverlay('partner')">✕</button>
+  </div>
+  
+  <div class="auo-body">
+    <p class="auo-tagline">"GITA के साथ grow करें — 4 तरीके"</p>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;">
+      <div style="padding:1rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:0.7rem;color:#C9A84C;font-weight:700;letter-spacing:0.08em;margin-bottom:0.3rem;">REFERRAL</div><div style="font-size:0.78rem;color:#D4DFF0;line-height:1.7;">हर referral पर 10–20% commission। No investment। Immediate start।</div></div>
+      <div style="padding:1rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:0.7rem;color:#C9A84C;font-weight:700;letter-spacing:0.08em;margin-bottom:0.3rem;">AAC — AUTHORIZED AUDIT CENTER</div><div style="font-size:0.78rem;color:#D4DFF0;line-height:1.7;">अपने city में official audit center। Investment: ₹50K–2L।</div></div>
+      <div style="padding:1rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:0.7rem;color:#C9A84C;font-weight:700;letter-spacing:0.08em;margin-bottom:0.3rem;">FRANCHISE</div><div style="font-size:0.78rem;color:#D4DFF0;line-height:1.7;">Full GITA brand + curriculum। Territory ownership। Investment: ₹2L–10L।</div></div>
+      <div style="padding:1rem;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);"><div style="font-size:0.7rem;color:#C9A84C;font-weight:700;letter-spacing:0.08em;margin-bottom:0.3rem;">TECHNOLOGY LICENSE</div><div style="font-size:0.78rem;color:#D4DFF0;line-height:1.7;">Institutions के लिए GCS platform license। White-label option।</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── AUDIT OVERLAY JS ── -->
+
+
+
+<!-- ═══════════════════════════════════════════ -->

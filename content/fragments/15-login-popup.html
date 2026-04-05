@@ -1,0 +1,77 @@
+<!-- ===== LOGIN POPUP ===== -->
+<div id="loginOverlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:4000;" onclick="closeLoginIfOutside(event)"></div>
+<div id="loginPopup" style="cursor:auto;
+  display:none;
+  position:fixed;
+  top:70px;right:1.5rem;
+  width:340px;max-width:95vw;
+  background:var(--navy);
+  border:1px solid var(--border);
+  border-top:3px solid var(--gold);
+  z-index:4001;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  animation:fadeDown 0.25s ease;
+">
+  <div style="padding:1.5rem 1.5rem 0.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;">Access Your Portal</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-top:0.2rem;">Choose how you want to sign in</div>
+    </div>
+    <button onclick="closeLoginPopup()" style="background:none;border:none;color:#D4DFF0;font-size:1.3rem;cursor:pointer;padding:0.2rem;">×</button>
+  </div>
+
+  <!-- Individual -->
+  <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(212,175,55,0.08);">
+    <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+      <span style="font-size:1.5rem;">👤</span>
+      <div>
+        <div style="font-size:0.9rem;font-weight:600;">Individual</div>
+        <div style="font-size:0.72rem;color:#D4DFF0;">Student · Professional · Executive</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.5rem;margin-bottom:0.6rem;">
+      <button onclick="alert('Individual login coming soon')" style="flex:1;background:var(--gold);color:var(--navy);border:none;padding:0.55rem;font-size:0.78rem;font-weight:700;cursor:pointer;">Sign In →</button>
+      <button onclick="alert('Individual registration coming soon')" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--white);padding:0.55rem;font-size:0.78rem;cursor:pointer;">Register</button>
+    </div>
+    <div style="display:flex;gap:0.4rem;">
+      <button style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:#D4DFF0;padding:0.4rem;font-size:0.68rem;cursor:pointer;" onclick="alert('Google login coming soon')">G Google</button>
+      <button style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:#D4DFF0;padding:0.4rem;font-size:0.68rem;cursor:pointer;" onclick="alert('LinkedIn login coming soon')">in LinkedIn</button>
+      <button style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:#D4DFF0;padding:0.4rem;font-size:0.68rem;cursor:pointer;" onclick="alert('Microsoft login coming soon')">⊞ Microsoft</button>
+    </div>
+  </div>
+
+  <!-- Partner -->
+  <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(212,175,55,0.08);">
+    <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+      <span style="font-size:1.5rem;">🤝</span>
+      <div>
+        <div style="font-size:0.9rem;font-weight:600;">Partner / Institution</div>
+        <div style="font-size:0.72rem;color:#D4DFF0;">University · Corporate · MSME · NGO</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.5rem;margin-bottom:0.6rem;">
+      <button onclick="alert('Partner login coming soon')" style="flex:1;background:transparent;border:1px solid #E8C87A;color:#E8C87A;padding:0.55rem;font-size:0.78rem;font-weight:700;cursor:pointer;">Partner Login →</button>
+      <button onclick="alert('Partner registration coming soon')" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--white);padding:0.55rem;font-size:0.78rem;cursor:pointer;">Apply MOU</button>
+    </div>
+    <div style="display:flex;gap:0.4rem;">
+      <button style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:#D4DFF0;padding:0.4rem;font-size:0.68rem;cursor:pointer;" onclick="alert('SSO coming soon')">SSO Login</button>
+      <button style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:#D4DFF0;padding:0.4rem;font-size:0.68rem;cursor:pointer;" onclick="alert('LinkedIn coming soon')">in LinkedIn</button>
+    </div>
+  </div>
+
+  <!-- Admin -->
+  <div style="padding:1.2rem 1.5rem;">
+    <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+      <span style="font-size:1.5rem;">⚙️</span>
+      <div>
+        <div style="font-size:0.9rem;font-weight:600;">Admin</div>
+        <div style="font-size:0.72rem;color:#D4DFF0;">Invite only · 2FA required</div>
+      </div>
+    </div>
+    <button onclick="alert('Admin access is invite-only. Contact your system administrator.')" style="width:100%;background:transparent;border:1px solid #2ECC71;color:#2ECC71;padding:0.55rem;font-size:0.78rem;font-weight:700;cursor:pointer;">🔐 Admin Access →</button>
+  </div>
+</div>
+
+<style>
+@keyframes fadeDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+</style>

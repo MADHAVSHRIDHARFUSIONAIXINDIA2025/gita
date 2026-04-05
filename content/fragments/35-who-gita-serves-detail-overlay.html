@@ -1,0 +1,670 @@
+<!-- ======= WHO GITA SERVES — DETAIL OVERLAY ======= -->
+<!-- ══════════════════════════════════════════ -->
+<div id="serves-detail-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:9700;overflow-y:auto;background:rgba(6,15,30,0.98);font-family:'DM Sans',sans-serif;">
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,15,30,0.97);backdrop-filter:blur(8px);padding:1rem 2rem;border-bottom:1px solid rgba(232,200,122,0.2);display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:0.58rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;margin-bottom:0.15rem;" id="sd-cat">GITA · Who We Serve</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#FFFFFF;" id="sd-title-header">Detail</div>
+    </div>
+    <button onclick="closeServesOverlay()" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:rgba(232,200,122,0.7);padding:0.4rem 1rem;font-size:0.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;">✕ Close</button>
+  </div>
+
+  <div style="max-width:900px;margin:0 auto;padding:2.5rem 2rem 5rem;">
+    <!-- Icon + Hero -->
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;" id="sd-icon">🧠</div>
+      <div style="font-size:0.6rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;margin-bottom:0.8rem;" id="sd-cat2"></div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:300;color:#FFFFFF;line-height:1.25;margin-bottom:1.2rem;" id="sd-hero"></h1>
+      <p style="font-size:0.88rem;color:#D4DFF0;line-height:1.75;max-width:720px;margin:0 auto;" id="sd-desc"></p>
+    </div>
+
+    <!-- Quote -->
+    <div style="border-left:3px solid #E8C87A;padding:1rem 1.5rem;margin-bottom:2.5rem;background:rgba(232,200,122,0.04);">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#FFFFFF;font-style:italic;line-height:1.6;margin:0;" id="sd-quote"></p>
+    </div>
+
+    <!-- 4 Points -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;" id="sd-points"></div>
+
+    <!-- CTA -->
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);">
+      <button id="sd-cta1" style="background:#E8C87A;color:#0D1F3C;border:none;padding:0.9rem 2rem;font-size:0.85rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;font-family:'DM Sans',sans-serif;"></button>
+      <button id="sd-cta2" style="background:transparent;border:1px solid rgba(232,200,122,0.4);color:#E8C87A;padding:0.9rem 2rem;font-size:0.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     WHO GITA SERVES — DETAIL OVERLAY SYSTEM
+══════════════════════════════════════════════════ -->
+
+<div id="serves-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:9700;overflow-y:auto;background:rgba(6,15,30,0.98);font-family:'DM Sans',sans-serif;">
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,15,30,0.97);backdrop-filter:blur(8px);padding:1rem 2rem;border-bottom:1px solid rgba(232,200,122,0.2);display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:0.58rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;margin-bottom:0.2rem;" id="so-tag">GITA · Who We Serve</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#FFFFFF;" id="so-title">Detail</div>
+    </div>
+    <div style="display:flex;gap:0.8rem;align-items:center;">
+      <button onclick="navigateServes(-1)" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:#E8C87A;padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;">← Prev</button>
+      <button onclick="navigateServes(1)" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:#E8C87A;padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;">Next →</button>
+      <button onclick="closeServesOverlay()" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:rgba(232,200,122,0.7);padding:0.4rem 1rem;font-size:0.75rem;cursor:pointer;">✕ Close</button>
+    </div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;padding:3rem 2rem 5rem;" id="so-body"></div>
+</div>
+
+
+
+
+<!-- ══ TOPIC DETAIL OVERLAY ══ -->
+<div id="td-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:10500;overflow-y:auto;background:rgba(4,12,28,0.99);font-family:'DM Sans',sans-serif;"></div>
+
+
+
+<style id="css-sc-rbse">
+#sc-rbse { font-family:'DM Sans',sans-serif; background:#060F1E; color:#F7F3EC; }
+
+:root {
+  --ink: #0A0E1A; --gold: #C9A84C; --gold-light: #F0D080;
+  --cream: #F7F3EC; --white: #FFFFFF;
+  --muted: rgba(247,243,236,0.62); --dim: rgba(247,243,236,0.38);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--ink); color:var(--cream); overflow-x:hidden; }
+
+/* ── NAV ── */
+#sc-rbse nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:14px 32px; display:flex; align-items:center; justify-content:space-between;
+  background:rgba(10,14,26,0.92); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,168,76,0.1);
+}
+#sc-rbse .nav-logo {
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+#sc-rbse .nav-right {
+#sc-rbse .nav-board-btn {
+  padding:5px 14px; border-radius:100px; border:1px solid rgba(255,255,255,0.1);
+  background:transparent; color:var(--dim);
+  font-family:'Space Mono',monospace; font-size:10px; font-weight:700;
+  letter-spacing:1px; cursor:pointer; transition:all 0.2s;
+}
+#sc-rbse .nav-board-btn.active {
+  background:linear-gradient(135deg,var(--gold),#B8860B);
+  color:var(--ink); border-color:transparent;
+  box-shadow:0 0 12px rgba(201,168,76,0.3);
+}
+#sc-rbse .nav-board-btn:hover:not(.active) {
+#sc-rbse .lang-toggle {
+#sc-rbse .lang-btn {
+#sc-rbse .lang-btn.active {
+
+/* ── PROBLEM HERO ── */
+#sc-rbse .problem-hero {
+  min-height:100vh; padding:100px 24px 64px;
+  background:radial-gradient(ellipse at 50% 30%, #1a0a0a 0%, transparent 60%),
+             radial-gradient(ellipse at 20% 80%, #0a1a0a 0%, transparent 50%),
+             var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; overflow:hidden;
+}
+#sc-rbse .problem-hero::before {
+  content:''; position:absolute; inset:0;
+  background-image:radial-gradient(circle, rgba(239,68,68,0.06) 1px, transparent 1px);
+  background-size:44px 44px; animation:gridPulse 5s ease-in-out infinite;
+}
+#sc-rbse .problem-hero::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 60%, var(--ink) 100%);
+  pointer-events:none;
+}
+#sc-rbse .ph-eyebrow {
+  font-family:'Space Mono',monospace; font-size:10px; letter-spacing:4px;
+  color:rgba(239,68,68,0.8); text-transform:uppercase; margin-bottom:28px;
+  opacity:0; animation:fadeUp 0.7s ease 0.2s forwards; position:relative; z-index:1;
+}
+#sc-rbse .ph-counter-row {
+  display:flex; gap:32px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:56px; position:relative; z-index:1;
+  opacity:0; animation:fadeUp 0.7s ease 0.4s forwards;
+}
+#sc-rbse .ph-counter {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+#sc-rbse .ph-counter-num {
+  font-family:'Playfair Display',serif; font-size:clamp(40px,7vw,72px);
+  font-weight:900; line-height:1; color:var(--white);
+}
+#sc-rbse .ph-counter-num .accent {
+#sc-rbse .ph-counter-label {
+  font-size:11px; color:rgba(247,243,236,0.45); letter-spacing:1px; max-width:120px; text-align:center;
+}
+#sc-rbse .ph-divider {
+
+#sc-rbse .ph-headline {
+  font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,56px);
+  font-weight:900; line-height:1.15; color:var(--white);
+  max-width:780px; margin:0 auto 20px;
+  position:relative; z-index:1;
+  opacity:0; animation:fadeUp 0.7s ease 0.6s forwards;
+}
+#sc-rbse .ph-headline .red {
+#sc-rbse .ph-headline .gold {
+
+#sc-rbse .ph-sub {
+  font-size:clamp(15px,2vw,19px); color:rgba(247,243,236,0.65);
+  line-height:1.7; max-width:600px; margin:0 auto 40px;
+  position:relative; z-index:1;
+  opacity:0; animation:fadeUp 0.7s ease 0.8s forwards;
+}
+#sc-rbse .ph-question {
+  font-family:'Playfair Display',serif; font-size:clamp(18px,3vw,28px);
+  color:var(--gold-light); font-style:italic;
+  max-width:640px; margin:0 auto 48px;
+  position:relative; z-index:1;
+  opacity:0; animation:fadeUp 0.7s ease 1s forwards;
+}
+#sc-rbse .ph-scroll-cta {
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  position:relative; z-index:1;
+  opacity:0; animation:fadeUp 0.7s ease 1.2s forwards;
+}
+#sc-rbse .ph-scroll-btn {
+  padding:14px 36px; border-radius:100px;
+  background:linear-gradient(135deg,var(--gold),#B8860B);
+  color:var(--ink); font-family:'Space Mono',monospace; font-size:11px;
+  font-weight:700; letter-spacing:2px; border:none; cursor:pointer;
+  transition:all 0.3s; box-shadow:0 0 32px rgba(201,168,76,0.25);
+  text-decoration:none; display:inline-block;
+}
+#sc-rbse .ph-scroll-btn:hover {
+#sc-rbse .ph-scroll-hint {
+
+/* ── GITA INTRO (Solution Bridge) ── */
+#sc-rbse .gita-intro {
+  padding:80px 24px; text-align:center;
+  background:linear-gradient(180deg, var(--ink) 0%, #0D1526 50%, var(--ink) 100%);
+  position:relative; overflow:hidden;
+}
+#sc-rbse .gita-intro::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 65%);
+}
+#sc-rbse .gi-label {
+#sc-rbse .gi-title {
+#sc-rbse .gi-title span {
+#sc-rbse .gi-fullname {
+#sc-rbse .gi-stmt {
+#sc-rbse .gi-stmt strong {
+#sc-rbse .gi-pills {
+
+/* ── HERO (board-specific, now below intro) ── */
+#sc-rbse .hero {
+  min-height:100vh; padding:100px 24px 64px;
+  background:radial-gradient(ellipse at 15% 50%,#1A3A6B 0%,transparent 55%),
+             radial-gradient(ellipse at 85% 20%,#2D1A6B 0%,transparent 45%),var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; overflow:hidden;
+}
+#sc-rbse .hero::before {
+  content:''; position:absolute; inset:0;
+  background-image:radial-gradient(circle,rgba(201,168,76,0.07) 1px,transparent 1px);
+  background-size:46px 46px; animation:gridPulse 6s ease-in-out infinite;
+}
+@keyframes gridPulse{0%,100%{opacity:0.35}50%{opacity:0.8}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.6)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+#sc-rbse .hero-board-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 20px; border-radius:100px; margin-bottom:24px;
+  font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  border:1px solid; opacity:0; animation:fadeUp 0.7s ease 0.1s forwards;
+}
+#sc-rbse .badge-cbse {
+#sc-rbse .badge-cambridge {
+#sc-rbse .badge-rbse {
+
+#sc-rbse .badge-dot {
+#sc-rbse .badge-cbse .badge-dot {
+#sc-rbse .badge-cambridge .badge-dot {
+#sc-rbse .badge-rbse .badge-dot {
+
+#sc-rbse .hero-title {
+  font-family:'Playfair Display',serif; font-size:clamp(68px,11vw,130px);
+  font-weight:900; line-height:0.9; color:var(--white); margin-bottom:10px;
+  opacity:0; animation:fadeUp 0.7s ease 0.3s forwards;
+}
+#sc-rbse .hero-title span {
+#sc-rbse .hero-sub-label {
+  font-size:clamp(12px,1.8vw,16px); color:var(--dim); letter-spacing:2px;
+  margin-bottom:36px; opacity:0; animation:fadeUp 0.7s ease 0.5s forwards;
+}
+#sc-rbse .hero-statement {
+  max-width:640px; font-size:clamp(16px,2.3vw,22px); font-weight:300; line-height:1.65;
+  color:rgba(247,243,236,0.88); margin-bottom:40px;
+  opacity:0; animation:fadeUp 0.7s ease 0.7s forwards;
+}
+#sc-rbse .hero-statement strong {
+#sc-rbse .hero-pills {
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+  opacity:0; animation:fadeUp 0.7s ease 0.9s forwards;
+}
+#sc-rbse .pill {
+#sc-rbse .scroll-hint {
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ── SECTION WRAPPER ── */
+#sc-rbse .section-wrap {
+#sc-rbse .section-dark {
+#sc-rbse .sec-label {
+#sc-rbse .sec-title {
+#sc-rbse .sec-desc {
+
+/* ── CARD GRID ── */
+#sc-rbse .card-grid {
+#sc-rbse .card-grid-2 {
+#sc-rbse .card-grid-3 {
+@media(max-width:768px){ .card-grid-3{grid-template-columns:1fr 1fr} }
+@media(max-width:480px){ .card-grid-3{grid-template-columns:1fr} }
+
+/* ── CLICKABLE CARD BASE ── */
+#sc-rbse .g-card {
+  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px; padding:22px; cursor:pointer;
+  transition:all 0.25s ease; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; gap:8px;
+}
+#sc-rbse .g-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0); transform-origin:left; transition:transform 0.35s;
+}
+#sc-rbse .g-card:hover {
+#sc-rbse .g-card:hover::before {
+#sc-rbse .g-card-hi {
+
+#sc-rbse .card-icon {
+#sc-rbse .card-title {
+#sc-rbse .card-sub {
+#sc-rbse .card-tag {
+#sc-rbse .card-arrow {
+#sc-rbse .g-card:hover .card-arrow {
+
+/* ── COMPARISON CARDS ── */
+#sc-rbse .compare-card {
+#sc-rbse .compare-card .nep-val {
+#sc-rbse .compare-card .cbse-val {
+#sc-rbse .compare-card .gita-val {
+
+/* ── STAGE CARDS ── */
+#sc-rbse .stage-card {
+#sc-rbse .stage-color-bar {
+#sc-rbse .stage-info {
+#sc-rbse .stage-name {
+#sc-rbse .stage-class {
+#sc-rbse .stage-chips-preview {
+#sc-rbse .mini-chip {
+
+/* ── AI SKILL CARDS ── */
+#sc-rbse .skill-card-safe {
+#sc-rbse .skill-card-risk {
+#sc-rbse .skill-status-tag {
+#sc-rbse .safe-tag {
+#sc-rbse .risk-tag {
+
+/* ════════════════════════════════════════
+   DETAIL OVERLAY SYSTEM
+════════════════════════════════════════ */
+#sc-rbse #detail-overlay {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(5,8,18,0.94); backdrop-filter:blur(10px);
+  overflow-y:auto; animation:fadeIn 0.25s ease;
+}
+#sc-rbse #detail-overlay.active {
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+#sc-rbse #detail-panel {
+  max-width:760px; margin:60px auto; min-height:calc(100vh - 120px);
+  background:linear-gradient(180deg,#0F1425 0%,var(--ink) 100%);
+  border-radius:20px; border:1px solid rgba(201,168,76,0.15);
+  box-shadow:0 0 80px rgba(0,0,0,0.7), 0 0 40px rgba(201,168,76,0.06);
+  overflow:hidden; animation:slideUp 0.3s ease;
+  position:relative;
+}
+@media(max-width:800px){ #detail-panel{margin:0;border-radius:0;min-height:100vh;} }
+
+#sc-rbse #detail-close {
+  position:fixed; top:18px; right:20px; z-index:10000;
+  width:42px; height:42px; border-radius:50%;
+  background:rgba(255,255,255,0.07); border:1px solid rgba(201,168,76,0.25);
+  color:var(--gold-light); font-size:18px; cursor:pointer;
+  display:none; align-items:center; justify-content:center; transition:all 0.2s;
+}
+#sc-rbse #detail-close:hover {
+
+/* Detail panel inner styles */
+#sc-rbse .dp-header {
+  padding:40px 40px 28px;
+  background:radial-gradient(ellipse at 30% 0%,rgba(45,91,163,0.25) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 100%,rgba(201,168,76,0.08) 0%,transparent 50%);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+#sc-rbse .dp-section-tag {
+#sc-rbse .dp-title {
+#sc-rbse .dp-subtitle {
+#sc-rbse .dp-body {
+@media(max-width:600px){ .dp-header,.dp-body{padding-left:24px;padding-right:24px;} }
+
+/* Detail content blocks */
+#sc-rbse .dp-block {
+#sc-rbse .dp-block-title {
+
+#sc-rbse .dp-compare-row {
+#sc-rbse .dp-compare-label {
+#sc-rbse .dp-compare-val {
+#sc-rbse .dp-nep-val {
+#sc-rbse .dp-cbse-val {
+#sc-rbse .dp-gita-val {
+
+#sc-rbse .dp-info-grid {
+@media(max-width:500px){ .dp-info-grid{grid-template-columns:1fr;} }
+#sc-rbse .dp-info-card {
+#sc-rbse .dp-info-card h4 {
+#sc-rbse .dp-info-card p {
+
+#sc-rbse .dp-chips {
+#sc-rbse .dp-chip {
+#sc-rbse .dp-chip-gold {
+
+#sc-rbse .dp-skill-row {
+#sc-rbse .dp-skill-row.safe {
+#sc-rbse .dp-skill-row span:first-child {
+#sc-rbse .dp-skill-label {
+#sc-rbse .dp-skill-status {
+#sc-rbse .safe .dp-skill-status {
+
+#sc-rbse .dp-quote {
+#sc-rbse .dp-quote span {
+
+#sc-rbse .dp-callout {
+#sc-rbse .dp-callout h3 {
+#sc-rbse .dp-callout p {
+
+#sc-rbse .dp-nav {
+#sc-rbse .dp-nav-btn {
+#sc-rbse .dp-nav-btn:hover {
+#sc-rbse .dp-nav-btn:disabled {
+#sc-rbse .dp-counter {
+
+</style>
+
+<div id="sc-rbse" style="display:none;">
+
+
+
+<!-- ══════════════════════════════════════
+  SECTION 0A: PROBLEM HERO
+  "AI आ रहा है — क्या आपके बच्चे तैयार हैं?"
+══════════════════════════════════════ -->
+<div class="problem-hero" id="problem-hero">
+  <div class="ph-eyebrow" id="ph-eyebrow">The World is Changing Faster Than Our Schools</div>
+
+  <div class="ph-counter-row">
+    <div class="ph-counter">
+      <div class="ph-counter-num"><span class="accent">85M</span></div>
+      <div class="ph-counter-label" id="ph-c1">Jobs disappearing by 2030</div>
+    </div>
+    <div class="ph-divider"></div>
+    <div class="ph-counter">
+      <div class="ph-counter-num"><span class="accent">97M</span></div>
+      <div class="ph-counter-label" id="ph-c2">New roles needing thinking skills</div>
+    </div>
+    <div class="ph-divider"></div>
+    <div class="ph-counter">
+      <div class="ph-counter-num"><span style="color:var(--gold);">0</span></div>
+      <div class="ph-counter-label" id="ph-c3">Schools with structured thinking curriculum</div>
+    </div>
+  </div>
+
+  <div class="ph-headline" id="ph-headline">
+    AI has learned to <span class="red">memorize.</span><br>
+    It can write, code, analyze, and search.<br>
+    <span class="gold">What can it never do?</span>
+  </div>
+
+  <div class="ph-sub" id="ph-sub">
+    The child studying in today's classroom will enter a world where
+    40% of current job tasks are automated. Rote learning, information
+    retrieval, repetitive analysis — these are already AI's territory.
+  </div>
+
+  <div class="ph-question" id="ph-question">
+    "What are we teaching our children, if not how to think?"
+  </div>
+
+  <div class="ph-scroll-cta">
+    <a href="#gita-intro" class="ph-scroll-btn" id="ph-btn">See the Answer →</a>
+    <div class="ph-scroll-hint">↓ SCROLL</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SECTION 0B: GITA INTRODUCTION
+  "The Answer is GITA"
+══════════════════════════════════════ -->
+<div class="gita-intro" id="gita-intro">
+  <div class="gi-label" id="gi-label">The Answer</div>
+  <div class="gi-title">G<span>ITA</span></div>
+  <div class="gi-fullname" id="gi-fullname">Global & Innovative Thinking Academy &nbsp;|&nbsp; Global Institute of Thinking Audit</div>
+  <div class="gi-stmt" id="gi-stmt">
+    NEP 2020 gave the <strong>direction</strong> — GITA built the <strong>road.</strong><br>
+    A complete Thinking System for every school — Nursery to Class 12.
+  </div>
+  <div class="gi-pills" id="gi-pills">
+    <div class="pill">Beyond NEP 2020</div>
+    <div class="pill">AI-Era Ready</div>
+    <div class="pill">Nursery to Class 12</div>
+    <div class="pill">Every Board. Every Child.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SECTION 0C: BOARD-SPECIFIC HERO
+  (Board select karne ke baad yahan detail)
+══════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-board-badge badge-cbse" id="hero-badge"><div class="badge-dot"></div><span id="hero-badge-txt">FOR CBSE SCHOOLS</span></div>
+  <div class="hero-title">Choose <span>Your Board</span></div>
+  <div class="hero-sub-label" id="hero-sub-label">Select CBSE / Cambridge / RBSE above to see your school's GITA journey</div>
+  <div class="hero-statement" id="hero-stmt"></div>
+  <div class="hero-pills" id="hero-pills"></div>
+  <div class="scroll-hint">↓ EXPLORE</div>
+</div>
+
+<!-- SECTION 1: COMPARISON -->
+<div class="section-dark">
+<div class="section-wrap" id="sec-compare">
+  <div class="sec-label" id="s1-label">01 — Comparison</div>
+  <div class="sec-title" id="s1-title">NEP vs CBSE vs GITA</div>
+  <div class="sec-desc" id="s1-desc">Click any card to explore the full comparison.</div>
+  <div class="card-grid" id="compare-cards"></div>
+</div>
+</div>
+
+<!-- SECTION 2: WHY GITA -->
+<div class="section-wrap" id="sec-pitch">
+  <div class="sec-label" id="s2-label">02 — Why GITA</div>
+  <div class="sec-title" id="s2-title">Why Every School Needs GITA?</div>
+  <div class="sec-desc" id="s2-desc">Click any card to learn more.</div>
+  <div class="card-grid-2" id="pitch-cards"></div>
+</div>
+
+<!-- SECTION 3: COURSE MAP -->
+<div class="section-dark">
+<div class="section-wrap" id="sec-course">
+  <div class="sec-label" id="s3-label">03 — Course Map</div>
+  <div class="sec-title" id="s3-title">5 Stages, 14 Years of Journey</div>
+  <div class="sec-desc" id="s3-desc">Click any stage to see the full curriculum.</div>
+  <div style="display:flex;flex-direction:column;gap:10px;" id="stage-cards"></div>
+</div>
+</div>
+
+<!-- SECTION 4: AI FUTURE -->
+<div class="section-wrap" id="sec-future">
+  <div class="sec-label" id="s4-label">04 — AI Future</div>
+  <div class="sec-title" id="s4-title">Who Will Thrive in the AI Era?</div>
+  <div class="sec-desc" id="s4-desc">Click any skill to understand why it matters.</div>
+  <div class="card-grid-3" id="skill-cards"></div>
+  <div class="dp-callout" style="margin-top:40px;" id="future-callout">
+    <h3 id="fc-title"></h3>
+    <p id="fc-body"></p>
+  </div>
+</div>
+
+<!-- DETAIL OVERLAY -->
+<div id="sc-rbse-detail-overlay">
+  <div id="sc-rbse-detail-panel">
+    <div class="dp-header">
+      <div class="dp-section-tag" id="sc-rbse-dp-tag"></div>
+      <div class="dp-title" id="sc-rbse-dp-title"></div>
+      <div class="dp-subtitle" id="sc-rbse-dp-subtitle"></div>
+    </div>
+    <div class="dp-body" id="sc-rbse-dp-body"></div>
+  </div>
+</div>
+<button id="sc-rbse-detail-close" onclick="RbseApp.closeDetail()">✕</button>
+
+</div>
+
+
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCHOOL BOARD ENGINE — CBSE / Cambridge / RBSE
+     Universal dynamic overlay: one engine, three boards
+══════════════════════════════════════════════════════ -->
+
+<div id="school-board-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:9000;overflow-y:auto;background:#060D1A;">
+
+  <!-- Sticky Header -->
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,13,26,0.97);backdrop-filter:blur(10px);padding:0.9rem 2rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div id="sbo-icon" style="font-size:1.8rem;"></div>
+      <div>
+        <div id="sbo-tag" style="font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;margin-bottom:0.15rem;"></div>
+        <div id="sbo-board-name" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#FFFFFF;"></div>
+      </div>
+    </div>
+    <!-- Lang toggle (RBSE only) -->
+    <div id="sbo-lang-toggle" style="display:none;gap:0;border:1px solid rgba(232,200,122,0.3);">
+      <button id="sbo-lang-hi" onclick="sboSwitchLang('hi')" style="background:transparent;border:none;color:#E8C87A;padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em;">हिंदी</button>
+      <button id="sbo-lang-en" onclick="sboSwitchLang('en')" style="background:transparent;border:none;color:#E8C87A;padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em;border-left:1px solid rgba(232,200,122,0.3);">English</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:0;border:1px solid rgba(201,168,76,0.35);">
+      <button onclick="scrollToSchoolParents()" style="background:rgba(201,168,76,0.1);color:#C9A84C;border:none;border-right:1px solid rgba(201,168,76,0.35);padding:0.5rem 1rem;font-size:0.78rem;font-weight:700;cursor:pointer;letter-spacing:0.08em;">👨‍👩‍👧 Parents</button>
+      <button id="sboPAEN" onclick="setSboParentsLang('en')" style="background:#C9A84C;color:#060f1e;border:none;padding:0.5rem 0.7rem;font-size:0.72rem;font-weight:700;cursor:pointer;">EN</button>
+      <button id="sboPAHI" onclick="setSboParentsLang('hi')" style="background:transparent;color:#8A97B8;border:none;border-left:1px solid rgba(201,168,76,0.2);padding:0.5rem 0.7rem;font-size:0.72rem;font-weight:700;cursor:pointer;">HI</button>
+    </div>
+    <button onclick="closeSchoolBoard()" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:#E8C87A;padding:0.5rem 1.1rem;font-size:0.78rem;cursor:pointer;letter-spacing:0.05em;">✕ Close</button>
+  </div>
+
+  <div style="max-width:960px;margin:0 auto;padding:2rem 1.5rem 5rem;">
+
+    <!-- HERO -->
+    <div style="text-align:center;padding:2.5rem 1rem 2rem;margin-bottom:1.5rem;">
+      <div id="sbo-eyebrow" style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;color:#E8C87A;"></div>
+      <h1 id="sbo-headline" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:300;color:#FFFFFF;line-height:1.25;margin-bottom:1rem;"></h1>
+      <p id="sbo-sub" style="font-size:0.88rem;color:#D4DFF0;max-width:580px;margin:0 auto;line-height:1.85;"></p>
+    </div>
+
+    <!-- AI ERA SECTION -->
+    <div style="margin-bottom:2.5rem;">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;">
+        <div style="width:3px;height:1.2rem;background:#C9A84C;"></div>
+        <div id="sbo-ai-heading" style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;"></div>
+      </div>
+      <div id="sbo-ai-points" style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.9rem;"></div>
+    </div>
+
+    <!-- STATS -->
+    <div id="sbo-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem;"></div>
+
+    <!-- WHY VITAL -->
+    <div style="border:1px solid rgba(255,255,255,0.08);padding:1.8rem;margin-bottom:2.5rem;background:rgba(255,255,255,0.015);">
+      <div style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;margin-bottom:0.8rem;">Why GITA Is Vital</div>
+      <p id="sbo-why" style="font-size:0.88rem;color:#D4DFF0;line-height:1.85;margin:0;"></p>
+    </div>
+
+    <!-- K-12 STAGES -->
+    <div style="margin-bottom:1.2rem;">
+      <div style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;margin-bottom:1.2rem;">Thinking Development Journey · K–12</div>
+      <div id="sbo-stages" style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.7rem;margin-bottom:0.8rem;"></div>
+      <!-- Stage detail panel (dynamic) -->
+      <div id="sbo-stage-detail"></div>
+    </div>
+
+    <!-- MODULES -->
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;margin-bottom:1.2rem;">Program Modules</div>
+      <div id="sbo-modules" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;"></div>
+    </div>
+
+    <!-- BOARD ALIGNMENT -->
+    <div style="background:rgba(232,200,122,0.04);border:1px solid rgba(232,200,122,0.15);padding:1.4rem;margin-bottom:2rem;">
+      <div style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;margin-bottom:0.8rem;">Board Alignment & Compliance</div>
+      <div id="sbo-nep" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+    </div>
+
+    <!-- PRINCIPAL DECISION KIT -->
+    <div style="margin-bottom:2.5rem;">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;">
+        <div style="width:3px;height:1.2rem;background:#C9A84C;"></div>
+        <div style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:#E8C87A;">Principal's Decision Kit</div>
+      </div>
+      <div id="sbo-kit"></div>
+    </div>
+
+    <!-- FEE -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;">
+      <div style="border:1px solid rgba(255,255,255,0.08);padding:1.4rem;text-align:center;">
+        <div style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#D4DFF0;margin-bottom:0.5rem;">Pilot Program</div>
+        <div id="sbo-fee-pilot" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#E8C87A;margin-bottom:0.3rem;"></div>
+        <div style="font-size:0.72rem;color:#D4DFF0;">3-month pilot · 2 sections</div>
+      </div>
+      <div style="border:1px solid rgba(232,200,122,0.3);padding:1.4rem;text-align:center;background:rgba(232,200,122,0.04);">
+        <div style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#E8C87A;margin-bottom:0.5rem;">Full Partnership</div>
+        <div id="sbo-fee-std" style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#E8C87A;margin-bottom:0.3rem;"></div>
+        <div style="font-size:0.72rem;color:#D4DFF0;">Annual · All grades</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);">
+      <button id="sbo-cta1" onclick="openMouOverlay('school')" style="background:#C9A84C;color:#0A0E1A;border:none;padding:1rem 2.2rem;font-size:0.88rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;"></button>
+      <button id="sbo-cta2" onclick="openAudit()" style="background:transparent;border:1px solid rgba(232,200,122,0.4);color:#E8C87A;padding:1rem 2rem;font-size:0.88rem;cursor:pointer;"></button>
+    </div>
+
+    <!-- Parents Section -->
+    <div id="sbo-parents-section" style="margin-top:2rem;"></div>
+
+  </div>
+</div>
+
+<!-- Lang toggle active style -->
+<style>
+#sbo-lang-hi.active, #sbo-lang-en.active {
+  background: rgba(232,200,122,0.15);
+  color: #FFFFFF;
+}
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@media(max-width:640px) {
+  #sbo-ai-points, #sbo-modules { grid-template-columns:1fr !important; }
+  #sbo-stages { grid-template-columns:repeat(2,1fr) !important; }
+}
+</style>

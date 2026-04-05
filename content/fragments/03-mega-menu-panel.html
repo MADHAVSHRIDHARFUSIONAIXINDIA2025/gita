@@ -1,0 +1,142 @@
+<!-- ===== MEGA MENU PANEL ===== -->
+<div id="mega-panel">
+  <!-- AUDIT panel -->
+  <div class="mega-inner audit-grid mega-audit" id="mega-audit" style="display:none;">
+    <div class="mega-left">
+      <div>
+        <div class="mega-left-tag">Institute Wing</div>
+        <h3>Thinking<br><em>Audit</em></h3>
+        <p>The world's first standardized cognitive audit system. Measure, certify and track your thinking quality through the Global Cognitive Standard.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <a href="#" onclick="openAudit();closeMega();return false;" class="mega-cta">🧠 Free Audit</a>
+        <a href="#audit-overview" onclick="closeMega()" class="mega-cta outline">Explore →</a>
+      </div>
+    </div>
+    <div class="mega-right" style="grid-template-columns:repeat(3,1fr);">
+      <a href="#" onclick="closeMega();openAuditOverlay('why');return false;" class="mega-item">
+        <div class="mega-item-icon">❓</div>
+        <div class="mega-item-title">Audit क्यों ज़रूरी है?</div>
+        <div class="mega-item-desc">Nokia, Yahoo, Byju's — सबकी कहानी एक ही है</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('parameters');return false;" class="mega-item">
+        <div class="mega-item-icon">🧩</div>
+        <div class="mega-item-title">8 Parameters</div>
+        <div class="mega-item-desc">Analytical · Systems · Decision · Bias · Foresight · Creative · Critical · Meta</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('process');return false;" class="mega-item">
+        <div class="mega-item-icon">🔄</div>
+        <div class="mega-item-title">Audit Process</div>
+        <div class="mega-item-desc">7 मिनट · 20 Questions · Step by step</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('gcs-score');return false;" class="mega-item">
+        <div class="mega-item-icon">📊</div>
+        <div class="mega-item-title">GCS Score 0–1000</div>
+        <div class="mega-item-desc">Foundational से Elite तक — score क्या बताता है</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('individual');return false;" class="mega-item">
+        <div class="mega-item-icon">👤</div>
+        <div class="mega-item-title">Individual Audit</div>
+        <div class="mega-item-desc">Students · Professionals · Leaders</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('org');return false;" class="mega-item">
+        <div class="mega-item-icon">🏢</div>
+        <div class="mega-item-title">Organizational Audit</div>
+        <div class="mega-item-desc">Collective thinking health · Decision quality mapping</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('benefits');return false;" class="mega-item">
+        <div class="mega-item-icon">✅</div>
+        <div class="mega-item-title">Audit के फायदे</div>
+        <div class="mega-item-desc">Self-awareness · GCS Credential · Development path</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('reports');return false;" class="mega-item">
+        <div class="mega-item-icon">📜</div>
+        <div class="mega-item-title">Reports & Certification</div>
+        <div class="mega-item-desc">Free · Certified · Enterprise — blockchain verified</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('pricing');return false;" class="mega-item">
+        <div class="mega-item-icon">💎</div>
+        <div class="mega-item-title">Pricing — 5 Levels</div>
+        <div class="mega-item-desc">₹0 Free से ₹5L Enterprise तक</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('cost');return false;" class="mega-item">
+        <div class="mega-item-icon">⚠️</div>
+        <div class="mega-item-title">Audit न करने की कीमत</div>
+        <div class="mega-item-desc">Nokia, Kodak, Byju's — cognitive failure की असली कहानी</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('nci');return false;" class="mega-item">
+        <div class="mega-item-icon">🏛️</div>
+        <div class="mega-item-title">National Cognitive Index</div>
+        <div class="mega-item-desc">India का पहला country-level thinking benchmark</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('training');return false;" class="mega-item">
+        <div class="mega-item-icon">🎓</div>
+        <div class="mega-item-title">Auditor Training</div>
+        <div class="mega-item-desc">ATA · CTA · MTA — Auditor बनें</div>
+      </a>
+      <a href="#" onclick="closeMega();openAuditOverlay('partner');return false;" class="mega-item">
+        <div class="mega-item-icon">🤝</div>
+        <div class="mega-item-title">Partner · Franchise · License</div>
+        <div class="mega-item-desc">GITA के साथ grow करें — 4 तरीके</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ACADEMY panel -->
+  <div class="mega-inner academy-grid mega-academy" id="mega-academy" style="display:none;">
+    <div class="mega-left">
+      <div>
+        <div class="mega-left-tag">Academy Wing</div>
+        <h3>Thinking<br><em>Academy</em></h3>
+        <p>Transform how you think through structured programs. From certificate to masters-level — built on TPO, GITA's proprietary cognitive transformation methodology.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <a href="#thinking-academy" onclick="closeMega()" class="mega-cta">Explore Programs</a>
+        <a href="#gita-for" onclick="closeMega()" class="mega-cta outline">Who We Serve →</a>
+      </div>
+    </div>
+    <div class="mega-right">
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('tpo')" class="mega-item">
+        <div class="mega-item-icon">⚙️</div>
+        <div class="mega-item-title">TPO — Thinking Process Optimization</div>
+        <div class="mega-item-desc">GITA's core methodology — SEO for your mind. 6-pillar cognitive optimization</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('programs')" class="mega-item">
+        <div class="mega-item-icon">🎓</div>
+        <div class="mega-item-title">Certificate to Masters Programs</div>
+        <div class="mega-item-desc">Structured learning pathways — 4 weeks to 12 months. GCS-credit bearing</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('corporate')" class="mega-item">
+        <div class="mega-item-icon">🏢</div>
+        <div class="mega-item-title">Corporate & L&D Programs</div>
+        <div class="mega-item-desc">Custom cohort design for organizations. Pre/post GCS measurement</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('school')" class="mega-item">
+        <div class="mega-item-icon">🏫</div>
+        <div class="mega-item-title">Thinking Education — Schools to Universities</div>
+        <div class="mega-item-desc">K–12 to professional colleges. TPO programs for every institution type</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('ai-era')" class="mega-item">
+        <div class="mega-item-icon">🤖</div>
+        <div class="mega-item-title">AI-Era Cognitive Readiness</div>
+        <div class="mega-item-desc">Think alongside AI — not be replaced by it. GITA-ARC certification</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('pricing')" class="mega-item">
+        <div class="mega-item-icon">📋</div>
+        <div class="mega-item-title">Programs & Pricing</div>
+        <div class="mega-item-desc">Certificate · Diploma · Mastery · Corporate Cohort · School packages</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('thinking-fundamentals')" class="mega-item">
+        <div class="mega-item-title">The Science of Thinking</div>
+        <div class="mega-item-desc">5 foundational articles on thinking, cognition and human potential</div>
+      </a>
+      <a href="#academy-overview" onclick="closeMega();openAcademyOverlay('course-map')" class="mega-item">
+        <div class="mega-item-icon">🗺</div>
+        <div class="mega-item-title">Course Map</div>
+        <div class="mega-item-desc">5 modules, 18 topics — your complete cognitive transformation journey</div>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- Mega overlay backdrop -->
+<div id="mega-backdrop" onclick="closeMega()" style="display:none;position:fixed;inset:0;top:72px;z-index:998;background:rgba(0,0,0,0.4);backdrop-filter:blur(2px);"></div>

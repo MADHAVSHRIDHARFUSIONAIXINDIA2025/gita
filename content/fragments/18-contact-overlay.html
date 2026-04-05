@@ -1,0 +1,133 @@
+<!-- ===== CONTACT OVERLAY ===== -->
+<div id="contactOverlay" style="display:none;position:fixed;cursor:auto;inset:0;background:rgba(6,15,30,0.97);z-index:5000;overflow-y:auto;backdrop-filter:blur(12px);">
+  <div style="max-width:900px;margin:0 auto;padding:3rem 2rem 5rem;">
+
+    <!-- Header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+      <div>
+        <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.4rem;">Get In Touch</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;">Contact <em style="font-style:italic;color:var(--gold);">GITA</em></h2>
+      </div>
+      <button onclick="closeContact()" style="background:none;border:1px solid var(--border);color:#D4DFF0;padding:0.6rem 1.2rem;cursor:pointer;font-size:0.85rem;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--white)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--slate)'">✕ Close</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;">
+
+      <!-- LEFT: Contact Form -->
+      <div>
+        <div style="font-size:0.7rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Send Us a Message</div>
+
+        <div style="margin-bottom:1.2rem;">
+          <label style="display:block;font-size:0.75rem;color:#D4DFF0;letter-spacing:0.08em;margin-bottom:0.4rem;">Your Name *</label>
+          <input id="c_name" type="text" placeholder="Full name" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div style="margin-bottom:1.2rem;">
+          <label style="display:block;font-size:0.75rem;color:#D4DFF0;letter-spacing:0.08em;margin-bottom:0.4rem;">Email Address *</label>
+          <input id="c_email" type="email" placeholder="your@email.com" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div style="margin-bottom:1.2rem;">
+          <label style="display:block;font-size:0.75rem;color:#D4DFF0;letter-spacing:0.08em;margin-bottom:0.4rem;">Phone Number</label>
+          <input id="c_phone" type="tel" placeholder="+91 XXXXX XXXXX" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div style="margin-bottom:1.2rem;">
+          <label style="display:block;font-size:0.75rem;color:#D4DFF0;letter-spacing:0.08em;margin-bottom:0.4rem;">I am enquiring about</label>
+          <select id="c_subject" style="width:100%;background:var(--navy);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;">
+            <option value="">— Select —</option>
+            <option>Free Thinking Audit</option>
+            <option>GCS Certification</option>
+            <option>Academy Programs</option>
+            <option>MOU / Partnership</option>
+            <option>Corporate Training</option>
+            <option>License</option>
+            <option>Research Collaboration</option>
+            <option>Media & Press</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <label style="display:block;font-size:0.75rem;color:#D4DFF0;letter-spacing:0.08em;margin-bottom:0.4rem;">Your Message *</label>
+          <textarea id="c_message" placeholder="Tell us how we can help..." style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:120px;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+
+        <div id="contactError" style="color:#E74C3C;font-size:0.78rem;margin-bottom:1rem;display:none;">Please fill all required fields.</div>
+
+        <button onclick="submitContact()" style="width:100%;background:var(--gold);color:var(--navy);border:none;padding:1rem;font-size:0.9rem;font-weight:700;letter-spacing:0.05em;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">Send Message →</button>
+
+        <p style="font-size:0.72rem;color:#D4DFF0;margin-top:0.8rem;text-align:center;">We respond within 24–48 business hours.</p>
+      </div>
+
+      <!-- RIGHT: Contact Details + Social -->
+      <div>
+        <!-- Direct Contact -->
+        <div style="font-size:0.7rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Direct Contact</div>
+
+        <div style="display:flex;flex-direction:column;gap:1.2rem;margin-bottom:3rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--glass);border:1px solid var(--border);">
+            <span style="font-size:1.5rem;">✉</span>
+            <div>
+              <div style="font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">General Enquiries</div>
+              <a href="/cdn-cgi/l/email-protection#3d5e5253495c5e497d5a54495c54534e49544948495813524f5a" style="font-size:0.88rem;color:var(--white);text-decoration:none;"><span class="__cf_email__" data-cfemail="284b47465c494b5c684f415c4941465b5c415c5d5c4d06475a4f">[email&#160;protected]</span></a>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--glass);border:1px solid var(--border);">
+            <span style="font-size:1.5rem;">🤝</span>
+            <div>
+              <div style="font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Partner & MOU Desk</div>
+              <a href="/cdn-cgi/l/email-protection#1c6c7d6e6872796e6f5c7b75687d75726f68756869687932736e7b" style="font-size:0.88rem;color:var(--white);text-decoration:none;"><span class="__cf_email__" data-cfemail="abdbcad9dfc5ced9d8ebccc2dfcac2c5d8dfc2dfdedfce85c4d9cc">[email&#160;protected]</span></a>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--glass);border:1px solid var(--border);">
+            <span style="font-size:1.5rem;">📢</span>
+            <div>
+              <div style="font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Media & Press</div>
+              <a href="/cdn-cgi/l/email-protection#513c343538301136382530383f222538252425347f3e2336" style="font-size:0.88rem;color:var(--white);text-decoration:none;"><span class="__cf_email__" data-cfemail="dfb2babbb6be9fb8b6abbeb6b1acabb6abaaabbaf1b0adb8">[email&#160;protected]</span></a>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--glass);border:1px solid var(--border);">
+            <span style="font-size:1.5rem;">💬</span>
+            <div>
+              <div style="font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">WhatsApp</div>
+              <a href="https://wa.me/919829288997" target="_blank" style="font-size:0.88rem;color:var(--white);text-decoration:none;">+91 98292 88997</a>
+              <div style="font-size:0.72rem;color:#D4DFF0;margin-top:0.2rem;">Click to chat directly</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Follow Us -->
+        <div style="font-size:0.7rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Follow Us</div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          <a href="https://twitter.com/GITAInstitute" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:0.9rem 1.2rem;background:var(--glass);border:1px solid var(--border);text-decoration:none;color:var(--white);transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-size:1.2rem;font-weight:700;">𝕏</span>
+            <div><div style="font-size:0.85rem;font-weight:600;">X (Twitter)</div><div style="font-size:0.72rem;color:#D4DFF0;">@GITAInstitute</div></div>
+          </a>
+          <a href="https://instagram.com/gita.institute" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:0.9rem 1.2rem;background:var(--glass);border:1px solid var(--border);text-decoration:none;color:var(--white);transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-size:1.2rem;">📷</span>
+            <div><div style="font-size:0.85rem;font-weight:600;">Instagram</div><div style="font-size:0.72rem;color:#D4DFF0;">@gita.institute</div></div>
+          </a>
+          <a href="https://facebook.com/GITAInstitute" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:0.9rem 1.2rem;background:var(--glass);border:1px solid var(--border);text-decoration:none;color:var(--white);transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-size:1.2rem;font-weight:700;">f</span>
+            <div><div style="font-size:0.85rem;font-weight:600;">Facebook</div><div style="font-size:0.72rem;color:#D4DFF0;">/GITAInstitute</div></div>
+          </a>
+          <a href="https://linkedin.com/company/gitainstitute" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:0.9rem 1.2rem;background:var(--glass);border:1px solid var(--border);text-decoration:none;color:var(--white);transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-size:1.1rem;font-weight:700;">in</span>
+            <div><div style="font-size:0.85rem;font-weight:600;">LinkedIn</div><div style="font-size:0.72rem;color:#D4DFF0;">/company/gitainstitute</div></div>
+          </a>
+          <a href="#" style="display:flex;align-items:center;gap:1rem;padding:0.9rem 1.2rem;background:var(--glass);border:1px solid var(--border);text-decoration:none;color:var(--white);transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--gold);">BLOG</span>
+            <div><div style="font-size:0.85rem;font-weight:600;">The Thinking Edge</div><div style="font-size:0.72rem;color:#D4DFF0;">GITA's official blog — coming soon</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer brand -->
+    <div style="margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);text-align:center;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);font-style:italic;">"Think Better. Lead Further."</div>
+      <div style="font-size:0.7rem;color:#D4DFF0;margin-top:0.4rem;">GITA — Global Institute of Thinking Audit & Global and Innovative Thinking Academy</div>
+    </div>
+  </div>
+</div>

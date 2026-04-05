@@ -1,0 +1,19 @@
+<!-- ===== THINKING FUNDAMENTALS ARTICLE READER ===== -->
+<div id="tf-article-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:9500;overflow-y:auto;background:#060f1e;font-family:'DM Sans',sans-serif;">
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,15,30,0.97);backdrop-filter:blur(8px);padding:1rem 2rem;border-bottom:1px solid rgba(232,200,122,0.2);display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:0.58rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;margin-bottom:0.2rem;" id="tf-art-tag">Academy · Thinking Fundamentals</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#FFFFFF;" id="tf-art-title"></div>
+    </div>
+    <div style="display:flex;gap:0.6rem;">
+      <button id="tf-art-prev" onclick="tfArticleNav(-1)" style="background:transparent;border:1px solid rgba(232,200,122,0.2);color:rgba(232,200,122,0.6);padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;">← Prev</button>
+      <button id="tf-art-next" onclick="tfArticleNav(1)" style="background:transparent;border:1px solid rgba(232,200,122,0.2);color:rgba(232,200,122,0.6);padding:0.4rem 0.9rem;font-size:0.75rem;cursor:pointer;">Next →</button>
+      <button onclick="closeTfArticle()" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:rgba(232,200,122,0.7);padding:0.4rem 1rem;font-size:0.75rem;cursor:pointer;">✕ Close</button>
+    </div>
+  </div>
+  <div id="tf-art-body" style="max-width:800px;margin:0 auto;padding:3rem 2rem 6rem;"></div>
+</div>
+
+
+
+<!-- ══════════════════════════════════════════ -->

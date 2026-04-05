@@ -1,0 +1,1279 @@
+<!-- ===== THINKING ACADEMY — 6 COMPONENT OVERLAYS ===== -->
+<!-- ═══════════════════════════════════════════════ -->
+
+<style>
+/* Shared Academy Overlay Styles */
+.ac-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 8000;
+  overflow-y: auto;
+  background: #070d1a;
+  font-family: 'DM Sans', sans-serif;
+}
+.ac-overlay-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(7,13,26,0.97);
+  backdrop-filter: blur(8px);
+  padding: 1rem 2.5rem;
+  border-bottom: 1px solid rgba(232,200,122,0.25);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ac-overlay-tag {
+  font-size: 0.58rem; letter-spacing: 0.2em;
+  color: #E8C87A; text-transform: uppercase; margin-bottom: 0.2rem;
+}
+.ac-overlay-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; color: var(--white);
+}
+.ac-close-btn {
+  background: transparent;
+  border: 1px solid rgba(232,200,122,0.3);
+  color: rgba(232,200,122,0.7);
+  padding: 0.45rem 1.1rem; font-size: 0.75rem;
+  cursor: pointer; transition: all 0.25s;
+}
+.ac-close-btn:hover { border-color: #E8C87A; color: #E8C87A; }
+.ac-body { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.ac-hero-tag {
+  font-size: 0.6rem; letter-spacing: 0.2em;
+  color: #E8C87A; text-transform: uppercase; margin-bottom: 0.8rem;
+}
+.ac-hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem,4vw,3rem);
+  font-weight: 300; color: var(--white);
+  line-height: 1.1; margin-bottom: 1rem;
+}
+.ac-hero-h1 em { color: #E8C87A; font-style: italic; }
+.ac-hero-desc {
+  font-size: 0.9rem; color: #D4DFF0;
+  max-width: 620px; line-height: 1.85; margin-bottom: 2.5rem;
+}
+.ac-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic;
+  color: #E8C87A; border-left: 2px solid #E8C87A;
+  padding-left: 1.2rem; margin-bottom: 2rem; line-height: 1.65;
+}
+.ac-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+.ac-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 1.5rem 0; }
+.ac-card {
+  background: rgba(232,200,122,0.04);
+  border: 1px solid rgba(232,200,122,0.12);
+  padding: 1.3rem 1.4rem;
+}
+.ac-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; color: rgba(232,200,122,0.2);
+  font-weight: 700; margin-bottom: 0.5rem; line-height: 1;
+}
+.ac-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.ac-card-sub { font-size: 0.7rem; color: #E8C87A; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.ac-card-desc { font-size: 0.78rem; color: #D4DFF0; line-height: 1.65; }
+.ac-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; color: var(--white);
+  margin: 2.5rem 0 1.2rem; border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+}
+.ac-highlight {
+  background: rgba(232,200,122,0.06);
+  border: 1px solid rgba(232,200,122,0.2);
+  padding: 1.2rem 1.5rem; margin: 1.5rem 0;
+}
+.ac-highlight-label {
+  font-size: 0.62rem; letter-spacing: 0.15em;
+  color: #E8C87A; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.ac-highlight p { font-size: 0.84rem; color: var(--white); line-height: 1.78; }
+.ac-bottom-cta {
+  text-align: center; margin-top: 3rem;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.ac-btn-primary {
+  background: #E8C87A; color: #0D1F3C;
+  border: none; padding: 0.9rem 2.5rem;
+  font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.05em;
+  margin-right: 0.8rem; transition: all 0.25s;
+}
+.ac-btn-primary:hover { background: #F5D98A; }
+.ac-btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #D4DFF0; padding: 0.9rem 1.8rem;
+  font-size: 0.85rem; cursor: pointer; transition: all 0.25s;
+}
+.ac-btn-outline:hover { border-color: #E8C87A; color: #E8C87A; }
+@media(max-width:640px) {
+  .ac-grid-2,.ac-grid-3 { grid-template-columns: 1fr; }
+  .ac-body { padding: 2rem 1rem 3rem; }
+}
+</style>
+
+<!-- ── OVERLAY 1: TPO ── -->
+<div id="ac-overlay-tpo" class="ac-overlay">
+  <div class="ac-overlay-header">
+    <div>
+      <div class="ac-overlay-tag">Academy Wing · Component 01</div>
+      <div class="ac-overlay-title">TPO — Thinking Process Optimization</div>
+    </div>
+    <button class="ac-close-btn" onclick="closeAcademyOverlay('tpo')">✕ Close</button>
+  </div>
+  <div class="ac-body">
+    <div class="ac-hero-tag">The Core Methodology</div>
+    <h1 class="ac-hero-h1">TPO — <em>SEO for</em><br>Your Mind</h1>
+    <p class="ac-hero-desc">Just as SEO optimizes digital visibility, TPO systematically optimizes how you think, decide, and create. It is GITA's proprietary 6-pillar framework for measurable, verifiable cognitive transformation — linked directly to your GCS score.</p>
+    <div class="ac-quote">"The most powerful optimization you will ever make is not to your workflow, your tools, or your strategy. It is to your thinking itself."</div>
+
+    <div class="ac-section-title">The 6 Pillars of TPO — Select Any to Explore</div>
+    <div class="ac-grid-2">
+      <div class="ac-card" onclick="openTpoPillar('tpo-co')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-num">01</div><div class="ac-card-title" style="color:#E8C87A;">Clarity Optimization (CO)</div>
+        <div class="ac-card-desc">Reduce cognitive fog. Think with precision. Eliminate mental noise that obscures judgment and decision-making.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">Deep Dive →</div>
+      </div>
+      <div class="ac-card" onclick="openTpoPillar('tpo-brp')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-num">02</div><div class="ac-card-title" style="color:#E8C87A;">Bias Reduction Protocol (BRP)</div>
+        <div class="ac-card-desc">Systematic debiasing. Identify and counter the cognitive distortions that corrupt reasoning at every level.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">Deep Dive →</div>
+      </div>
+      <div class="ac-card" onclick="openTpoPillar('tpo-da')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-num">03</div><div class="ac-card-title" style="color:#E8C87A;">Decision Architecture (DA)</div>
+        <div class="ac-card-desc">Structure better choices through proven mental models and decision frameworks built for complex environments.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">Deep Dive →</div>
+      </div>
+      <div class="ac-card" onclick="openTpoPillar('tpo-clm')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-num">04</div><div class="ac-card-title" style="color:#E8C87A;">Cognitive Load Management (CLM)</div>
+        <div class="ac-card-desc">Optimize mental bandwidth. Think more with less exhaustion. Master the architecture of attention and energy.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">Deep Dive →</div>
+      </div>
+      <div class="ac-card" onclick="openTpoPillar('tpo-iv')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-num">05</div><div class="ac-card-title" style="color:#E8C87A;">Ideation Velocity (IV)</div>
+        <div class="ac-card-desc">Generate richer, faster, more original ideas on demand. Build the creative thinking muscle systematically.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">Deep Dive →</div>
+      </div>
+      <div class="ac-card" onclick="openTpoPillar('tpo-mcm')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-num">06</div><div class="ac-card-title" style="color:#E8C87A;">Meta-Cognitive Monitor (MCM)</div>
+        <div class="ac-card-desc">Thinking about thinking — the highest-order cognitive skill. Observe and regulate your own reasoning in real time.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">Deep Dive →</div>
+      </div>
+    </div>
+
+    <div class="ac-highlight">
+      <div class="ac-highlight-label">How TPO Links to GCS</div>
+      <p>Every TPO pillar maps directly to one or more GCS dimensions. Your GCS Audit score before and after a TPO program provides a measurable, verifiable proof of cognitive transformation — not a certificate of attendance, but a certificate of change.</p>
+    </div>
+
+
+
+
+    <!-- ══ GITA COURSE MAP ══ -->
+    <div style="margin-top:3rem;">
+      <div class="ac-section-title">📚 GITA Course Map — Your Transformation Journey</div>
+      <p style="font-size:0.82rem;color:#D4DFF0;margin-bottom:1.5rem;line-height:1.7;">TPO का complete learning journey — 5 modules, 18 topics. हर module एक transformation step है।</p>
+
+      <style id="cm-styles">
+
+  #cm-wrapper {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --deep: #0A0F1E;
+    --dark: #0F1629;
+    --card: #131A2E;
+    --accent: #E8C66A;
+    --soft: #C8D4F0;
+    --white: #FFFFFF;
+    --m1: #4A90E2;
+    --m2: #7B6CF6;
+    --m3: #50C878;
+    --m4: #FF7B54;
+    --m5: #FF6B9D;
+  }
+
+  #cm-wrapper * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  #cm-wrapper {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background */
+  #cm-wrapper::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(123,108,246,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(10,15,30,0.95) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #cm-wrapper .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #cm-wrapper /* Header */
+  #cm-wrapper .header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  #cm-wrapper .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    margin-bottom: 28px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  #cm-wrapper .logo-badge::before {
+    content: '✦';
+    font-size: 10px;
+  }
+
+  #cm-wrapper h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #A07830 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  #cm-wrapper .subtitle-en {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  #cm-wrapper .tagline {
+    font-size: clamp(14px, 2.5vw, 17px);
+    color: rgba(244,240,232,0.65);
+    max-width: 520px;
+    margin: 0 auto 10px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  #cm-wrapper .tagline-hi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: clamp(13px, 2vw, 15px);
+    color: rgba(201,168,76,0.6);
+    font-weight: 300;
+  }
+
+  #cm-wrapper /* Thinking Audit Entry */
+  #cm-wrapper .audit-entry {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 16px;
+    padding: 20px 28px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: fadeUp 0.8s 0.2s ease both;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #cm-wrapper .audit-entry:hover {
+    background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(201,168,76,0.06));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.12);
+  }
+
+  #cm-wrapper .audit-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--gold), #8B6020);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  #cm-wrapper .audit-text h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 3px;
+  }
+
+  #cm-wrapper .audit-text p {
+    font-size: 13px;
+    color: var(--soft);
+    font-weight: 300;
+  }
+
+  #cm-wrapper .audit-arrow {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 20px;
+    opacity: 0.7;
+  }
+
+  #cm-wrapper /* Modules */
+  #cm-wrapper .modules-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #cm-wrapper .modules-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(138,151,184,0.2);
+  }
+
+  #cm-wrapper .module {
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  #cm-wrapper .module:nth-child(1) { animation-delay: 0.3s; }
+  #cm-wrapper .module:nth-child(2) { animation-delay: 0.4s; }
+  #cm-wrapper .module:nth-child(3) { animation-delay: 0.5s; }
+  #cm-wrapper .module:nth-child(4) { animation-delay: 0.6s; }
+  #cm-wrapper .module:nth-child(5) { animation-delay: 0.7s; }
+
+  #cm-wrapper .module-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--card);
+    border-radius: 16px 16px 0 0;
+    cursor: pointer;
+    transition: background 0.3s;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cm-wrapper .module-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+
+  #cm-wrapper .m1 .module-header::before { background: var(--m1); }
+  #cm-wrapper .m2 .module-header::before { background: var(--m2); }
+  #cm-wrapper .m3 .module-header::before { background: var(--m3); }
+  #cm-wrapper .m4 .module-header::before { background: var(--m4); }
+  #cm-wrapper .m5 .module-header::before { background: var(--m5); }
+
+  #cm-wrapper .module-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  #cm-wrapper .m1 .module-num { background: rgba(74,144,226,0.15); color: var(--m1); }
+  #cm-wrapper .m2 .module-num { background: rgba(123,108,246,0.15); color: var(--m2); }
+  #cm-wrapper .m3 .module-num { background: rgba(80,200,120,0.15); color: var(--m3); }
+  #cm-wrapper .m4 .module-num { background: rgba(255,123,84,0.15); color: var(--m4); }
+  #cm-wrapper .m5 .module-num { background: rgba(255,107,157,0.15); color: var(--m5); }
+
+  #cm-wrapper .module-title-wrap { flex: 1; }
+
+  #cm-wrapper .module-title-en {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  #cm-wrapper .module-title-hi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    color: var(--soft);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  #cm-wrapper .module-count {
+    font-size: 11px;
+    color: var(--soft);
+    opacity: 0.6;
+  }
+
+  #cm-wrapper .module-toggle {
+    font-size: 18px;
+    color: var(--soft);
+    transition: transform 0.3s ease;
+    opacity: 0.5;
+  }
+
+  #cm-wrapper .module.open .module-toggle {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  #cm-wrapper .module-body {
+    background: rgba(19,26,46,0.6);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease;
+  }
+
+  #cm-wrapper .module.open .module-body {
+    max-height: 600px;
+  }
+
+  /* Module 2 needs much more space for the full thinking framework */
+  #cm-wrapper .m2.open .module-body {
+    max-height: 6000px;
+    transition: max-height 0.8s ease;
+  }
+
+  #cm-wrapper .module-desc {
+    padding: 12px 24px 8px;
+    font-size: 12px;
+    color: var(--soft);
+    font-style: italic;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  #cm-wrapper .topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+
+  #cm-wrapper .topic:last-child { border-bottom: none; }
+  #cm-wrapper .topic:hover { background: rgba(255,255,255,0.02); }
+
+  #cm-wrapper /* Decision topic special styling */
+  .topic-highlight {
+    background: linear-gradient(135deg, rgba(74,144,226,0.05), rgba(74,144,226,0.02));
+    border-left: 2px solid rgba(74,144,226,0.4) !important;
+    align-items: flex-start;
+  }
+
+  #cm-wrapper .topic-insight {
+    margin-top: 10px;
+    background: rgba(74,144,226,0.07);
+    border: 1px solid rgba(74,144,226,0.18);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: rgba(244,240,232,0.65);
+    line-height: 1.75;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #cm-wrapper .insight-icon {
+    font-size: 14px;
+    margin-right: 6px;
+  }
+
+  #cm-wrapper .insight-hi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 11.5px;
+    color: rgba(74,144,226,0.75);
+    line-height: 1.7;
+    padding-top: 8px;
+    border-top: 1px solid rgba(74,144,226,0.12);
+  }
+
+  #cm-wrapper .topic-num {
+    font-size: 11px;
+    color: var(--soft);
+    opacity: 0.4;
+    min-width: 20px;
+    padding-top: 2px;
+    font-weight: 300;
+  }
+
+  #cm-wrapper .topic-text { flex: 1; }
+
+  #cm-wrapper .topic-en {
+    font-size: 14px;
+    color: rgba(244,240,232,0.85);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  #cm-wrapper .topic-hi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    color: rgba(138,151,184,0.7);
+    font-weight: 300;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  #cm-wrapper /* Footer */
+  #cm-wrapper .footer {
+    margin-top: 56px;
+    text-align: center;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  #cm-wrapper .mission-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(123,108,246,0.06));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 36px 32px;
+  }
+
+  #cm-wrapper .mission-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  #cm-wrapper .mission-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  #cm-wrapper .mission-sub {
+    font-size: 14px;
+    color: var(--soft);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  #cm-wrapper .mission-quote {
+    font-size: clamp(13px, 2.5vw, 16px);
+    color: rgba(244,240,232,0.6);
+    font-style: italic;
+    line-height: 1.6;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 20px;
+  }
+
+  #cm-wrapper .mission-quote-hi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 13px;
+    color: rgba(201,168,76,0.5);
+    margin-top: 6px;
+    font-style: normal;
+  }
+
+  #cm-wrapper /* Stats bar */
+  #cm-wrapper .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+  }
+
+  #cm-wrapper .stat {
+    text-align: center;
+  }
+
+  #cm-wrapper .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  #cm-wrapper .stat-label {
+    font-size: 11px;
+    color: var(--soft);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  #cm-wrapper /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 40px 16px 60px; }
+    .stats { gap: 24px; }
+    .audit-entry { flex-wrap: wrap; }
+  }
+
+  #cm-wrapper /* ── MODULE 2 INNER TOPIC CARDS ── */
+  .topic-card-inner {
+    margin: 0 0 2px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  #cm-wrapper .topic-card-inner:last-child { border-bottom: none; }
+
+  #cm-wrapper .topic-inner-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  #cm-wrapper .topic-inner-header:hover { background: rgba(123,108,246,0.05); }
+
+  #cm-wrapper .topic-card-inner .topic-num {
+    width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+    background: rgba(123,108,246,0.1);
+    border: 1px solid rgba(123,108,246,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700; color: var(--m2);
+  }
+
+  #cm-wrapper .inner-arrow {
+    color: var(--soft); font-size: 16px; opacity: 0.4;
+    margin-left: auto; transition: transform 0.3s, opacity 0.3s;
+  }
+  #cm-wrapper .topic-card-inner.open .inner-arrow { transform: rotate(180deg); opacity: 0.8; }
+
+  .topic-inner-#cm-wrapper {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .topic-card-inner.open .topic-inner-#cm-wrapper { max-height: 4000px; }
+
+  #cm-wrapper .inner-desc {
+    padding: 0 20px 12px 66px;
+    font-size: 12.5px; color: rgba(244,240,232,0.55);
+    line-height: 1.75;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  #cm-wrapper .kp-row { padding: 0 20px 16px 66px; display: flex; flex-wrap: wrap; gap: 7px; }
+  #cm-wrapper .kp {
+    font-size: 11px; padding: 4px 11px; border-radius: 100px;
+    background: rgba(123,108,246,0.1); border: 1px solid rgba(123,108,246,0.18);
+    color: rgba(244,240,232,0.65); font-weight: 400;
+  }
+
+  #cm-wrapper /* ── THINKING FRAMEWORK ── */
+  .thinking-def-box {
+    margin: 0 14px 14px 14px;
+    background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 12px; color: rgba(244,240,232,0.6); line-height: 1.8;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  #cm-wrapper .thinking-def-box strong { color: #F0D080; }
+
+  #cm-wrapper .fw-section-label {
+    margin: 0 14px 12px 14px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); opacity: 0.8;
+  }
+
+  #cm-wrapper /* FW Tabs Nav */
+  .fw-nav {
+    display: flex; gap: 4px; margin: 0 14px 14px;
+    background: rgba(10,15,30,0.6); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 4px; flex-wrap: wrap;
+  }
+
+  #cm-wrapper .fw-btn {
+    flex: 1; min-width: 80px; padding: 8px 6px;
+    border: none; background: transparent;
+    color: var(--soft); font-size: 10px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    border-radius: 9px; cursor: pointer;
+    transition: all 0.22s; text-align: center;
+  }
+  #cm-wrapper .fw-btn:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+  #cm-wrapper .fwi { display: block; font-size: 15px; margin-bottom: 2px; }
+  #cm-wrapper .fwl { display: block; font-size: 9.5px; }
+  #cm-wrapper .fws { display: block; font-size: 8.5px; opacity: 0.6; }
+
+  #cm-wrapper .fw-btn.active { color: #080C18; font-weight: 600; }
+  #cm-wrapper .fw-btn[data-fw="dim"].active { background: #7B6CF6; }
+  #cm-wrapper .fw-btn[data-fw="con"].active { background: #38BFA8; }
+  #cm-wrapper .fw-btn[data-fw="lev"].active { background: #FF7B6B; }
+  #cm-wrapper .fw-btn[data-fw="typ"].active { background: #4A90E2; }
+  #cm-wrapper .fw-btn[data-fw="aud"].active { background: var(--gold); }
+
+  #cm-wrapper /* FW Panels */
+  .fw-panel { display: none; padding: 0 14px 20px; box-sizing: border-box; width: 100%; }
+  #cm-wrapper .fw-panel.active { display: block; animation: fadeUp 0.3s ease both; }
+
+  #cm-wrapper .fw-intro {
+    border-radius: 10px; padding: 12px 15px; margin-bottom: 14px;
+    font-size: 12px; line-height: 1.7; color: rgba(244,240,232,0.65);
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  #cm-wrapper .fw-intro strong { color: var(--white); }
+  #cm-wrapper .fw-purple { background: rgba(123,108,246,0.07); border: 1px solid rgba(123,108,246,0.18); }
+  #cm-wrapper .fw-teal   { background: rgba(56,191,168,0.07);  border: 1px solid rgba(56,191,168,0.18); }
+  #cm-wrapper .fw-coral  { background: rgba(255,123,107,0.07); border: 1px solid rgba(255,123,107,0.18); }
+  #cm-wrapper .fw-blue   { background: rgba(74,144,226,0.07);  border: 1px solid rgba(74,144,226,0.18); }
+  #cm-wrapper .fw-gold   { background: rgba(201,168,76,0.07);  border: 1px solid rgba(201,168,76,0.2); }
+
+  #cm-wrapper /* Dimensions */
+  .dim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  #cm-wrapper .dim-c {
+    background: rgba(19,26,46,0.8); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 14px 12px; position: relative; overflow: hidden;
+    transition: transform 0.2s; min-width: 0; box-sizing: border-box;
+  }
+  #cm-wrapper .dim-c:hover { transform: translateY(-2px); }
+  #cm-wrapper .dim-c::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  #cm-wrapper .dc-h::before { background: #7B6CF6; }
+  #cm-wrapper .dc-v::before { background: #38BFA8; }
+  #cm-wrapper .dc-d::before { background: #FF7B6B; }
+
+  #cm-wrapper .dc-bg {
+    position: absolute; top: 6px; right: 10px;
+    font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700;
+    line-height: 1; opacity: 0.07;
+  }
+  #cm-wrapper .dc-h .dc-bg { color: #7B6CF6; }
+  #cm-wrapper .dc-v .dc-bg { color: #38BFA8; }
+  #cm-wrapper .dc-d .dc-bg { color: #FF7B6B; }
+
+  #cm-wrapper .dc-tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 5px; }
+  #cm-wrapper .dc-h .dc-tag { color: #7B6CF6; }
+  #cm-wrapper .dc-v .dc-tag { color: #38BFA8; }
+  #cm-wrapper .dc-d .dc-tag { color: #FF7B6B; }
+
+  #cm-wrapper .dc-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+  #cm-wrapper .dc-hi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 11px; color: var(--soft); margin-bottom: 8px; }
+  #cm-wrapper .dc-dec { font-size: 10.5px; font-weight: 600; color: #F0D080; margin-bottom: 7px; }
+  #cm-wrapper .dc-det { font-size: 11px; color: rgba(244,240,232,0.5); line-height: 1.65; }
+  #cm-wrapper .dc-pills { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+  #cm-wrapper .dp { font-size: 9px; padding: 3px 8px; border-radius: 100px; font-weight: 500; }
+  #cm-wrapper .dc-h .dp { background: rgba(123,108,246,0.12); color: #7B6CF6; }
+  #cm-wrapper .dc-v .dp { background: rgba(56,191,168,0.12); color: #38BFA8; }
+  #cm-wrapper .dc-d .dp { background: rgba(255,123,107,0.12); color: #FF7B6B; }
+
+  #cm-wrapper /* Consciousness */
+  .con-stack { position: relative; width: 100%; }
+  #cm-wrapper .con-stack::before {
+    content: ''; position: absolute; left: 25px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.4), rgba(56,191,168,0.15));
+  }
+  #cm-wrapper .con-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; width: 100%; box-sizing: border-box; }
+  #cm-wrapper .con-dot {
+    width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+    border: 2px solid; position: relative; z-index: 1;
+  }
+  .con-#cm-wrapper {
+    background: rgba(19,26,46,0.8); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 10px 12px; flex: 1; min-width: 0; box-sizing: border-box;
+  }
+  #cm-wrapper .cn { font-size: 12.5px; font-weight: 500; margin-bottom: 3px; }
+  #cm-wrapper .cd { font-size: 11px; color: rgba(244,240,232,0.5); line-height: 1.55; }
+  #cm-wrapper .c5 { background: rgba(201,168,76,0.1); color: var(--gold); border-color: var(--gold); }
+  #cm-wrapper .c4 { background: rgba(123,108,246,0.1); color: #7B6CF6; border-color: #7B6CF6; }
+  #cm-wrapper .c3 { background: rgba(82,201,138,0.1); color: #52C98A; border-color: #52C98A; }
+  #cm-wrapper .c2 { background: rgba(74,144,226,0.1); color: #4A90E2; border-color: #4A90E2; }
+  #cm-wrapper .c1 { background: rgba(255,165,0,0.1);  color: #FFA500; border-color: #FFA500; }
+  #cm-wrapper .c5t { color: var(--gold); }
+  #cm-wrapper .c4t { color: #7B6CF6; }
+  #cm-wrapper .c3t { color: #52C98A; }
+  #cm-wrapper .c2t { color: #4A90E2; }
+  #cm-wrapper .c1t { color: #FFA500; }
+
+  #cm-wrapper /* 7 Levels */
+  .lev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap: 8px; }
+  #cm-wrapper .lev-c {
+    background: rgba(19,26,46,0.8); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 13px 10px; text-align: center;
+    transition: transform 0.2s;
+  }
+  #cm-wrapper .lev-c:hover { transform: translateY(-2px); }
+  #cm-wrapper .ln { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; opacity: 0.12; line-height: 1; margin-bottom: 3px; }
+  #cm-wrapper .lname { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  #cm-wrapper .lhi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 9.5px; color: var(--soft); }
+
+  #cm-wrapper .l1 { border-top: 2px solid #FF5050; } #cm-wrapper .l1 .ln, #cm-wrapper .l1 .lname { color: #FF5050; }
+  #cm-wrapper .l2 { border-top: 2px solid #FF8C42; } #cm-wrapper .l2 .ln, #cm-wrapper .l2 .lname { color: #FF8C42; }
+  #cm-wrapper .l3 { border-top: 2px solid #FFC300; } #cm-wrapper .l3 .ln, #cm-wrapper .l3 .lname { color: #FFC300; }
+  #cm-wrapper .l4 { border-top: 2px solid #4A90E2; } #cm-wrapper .l4 .ln, #cm-wrapper .l4 .lname { color: #4A90E2; }
+  #cm-wrapper .l5 { border-top: 2px solid #38BFA8; } #cm-wrapper .l5 .ln, #cm-wrapper .l5 .lname { color: #38BFA8; }
+  #cm-wrapper .l6 { border-top: 2px solid #52C98A; } #cm-wrapper .l6 .ln, #cm-wrapper .l6 .lname { color: #52C98A; }
+  #cm-wrapper .l7 { border-top: 2px solid var(--gold); } #cm-wrapper .l7 .ln, #cm-wrapper .l7 .lname { color: var(--gold); }
+
+  #cm-wrapper /* 13 Types */
+  .typ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 7px; }
+  #cm-wrapper .typ-c {
+    background: rgba(19,26,46,0.8); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 9px; padding: 10px 10px;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  #cm-wrapper .typ-c:hover { background: rgba(74,144,226,0.07); transform: scale(1.02); }
+  #cm-wrapper .tyi {
+    width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+    background: rgba(74,144,226,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  #cm-wrapper .tyn { font-size: 8px; color: var(--soft); opacity: 0.5; display: block; }
+  #cm-wrapper .tyname { font-size: 11.5px; font-weight: 500; color: var(--white); }
+
+  #cm-wrapper /* Audit */
+  .aud-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+  #cm-wrapper .aud-c {
+    background: rgba(19,26,46,0.8); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 11px; padding: 12px 11px; transition: all 0.22s;
+    min-width: 0; box-sizing: border-box;
+  }
+  #cm-wrapper .aud-c:hover { border-color: rgba(201,168,76,0.22); transform: translateY(-2px); }
+  #cm-wrapper .an { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold); opacity: 0.2; line-height: 1; margin-bottom: 4px; }
+  #cm-wrapper .aname {
+    font-size: 13px; font-weight: 600;
+    background: linear-gradient(135deg, #F0D080, var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 2px;
+  }
+  #cm-wrapper .ahi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 9.5px; color: var(--soft); margin-bottom: 7px; }
+  #cm-wrapper .abar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden; }
+  #cm-wrapper .abfill { height: 100%; background: linear-gradient(90deg, var(--gold), #F0D080); border-radius: 100px; }
+
+  @media (max-width: 700px) {
+    .dim-grid { grid-template-columns: 1fr; }
+    .aud-grid { grid-template-columns: repeat(2, 1fr); }
+    .lev-grid { grid-template-columns: repeat(2, 1fr); }
+    .typ-grid { grid-template-columns: repeat(2, 1fr); }
+    .fw-btn { min-width: 60px; }
+    .inner-desc, .kp-row { padding-left: 20px; }
+  }
+  @media (max-width: 480px) {
+    .aud-grid { grid-template-columns: repeat(2, 1fr); }
+    .dim-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+
+      <div style="margin:2rem 0;">
+        <div class="ac-section-title">🗺 Your Partnership Journey</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:1.5rem;">
+          <div style="background:var(--navy);padding:1.5rem;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(232,200,122,0.2);font-weight:700;">01</div>
+            <div style="font-size:0.82rem;color:#FFFFFF;font-weight:600;margin:0.5rem 0;">MOU Sign</div>
+            <div style="font-size:0.72rem;color:#D4DFF0;line-height:1.6;">Partnership agreement। Pilot scope define। Timeline set।</div>
+          </div>
+          <div style="background:var(--navy);padding:1.5rem;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(232,200,122,0.2);font-weight:700;">02</div>
+            <div style="font-size:0.82rem;color:#FFFFFF;font-weight:600;margin:0.5rem 0;">Teacher Training</div>
+            <div style="font-size:0.72rem;color:#D4DFF0;line-height:1.6;">2-day faculty certification। GITA Thinking Educator credential।</div>
+          </div>
+          <div style="background:var(--navy);padding:1.5rem;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(232,200,122,0.2);font-weight:700;">03</div>
+            <div style="font-size:0.82rem;color:#FFFFFF;font-weight:600;margin:0.5rem 0;">Student Program</div>
+            <div style="font-size:0.72rem;color:#D4DFF0;line-height:1.6;">TPO delivery। TPO assessments। Monthly progress tracking।</div>
+          </div>
+          <div style="background:var(--navy);padding:1.5rem;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(232,200,122,0.2);font-weight:700;">04</div>
+            <div style="font-size:0.82rem;color:#FFFFFF;font-weight:600;margin:0.5rem 0;">Certification</div>
+            <div style="font-size:0.72rem;color:#D4DFF0;line-height:1.6;">Student TPO reports। School Thinking Index। Annual review।</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:1.5rem;">
+          <button class="ac-btn-outline" onclick="openAcademyOverlay('course-map');closeAcademyOverlay('tpo')" style="font-size:0.78rem;">
+            📚 Explore Full Course Map →
+          </button>
+        </div>
+      </div>
+
+      
+    </div>
+
+    <div class="ac-bottom-cta">
+      <button class="ac-btn-primary" onclick="openAcademyOverlay('programs');closeAcademyOverlay('tpo')">View TPO Programs →</button>
+      <button class="ac-btn-outline" onclick="closeAcademyOverlay('tpo')">Back to Academy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── OVERLAY 2: PROGRAMS ── -->
+<div id="ac-overlay-programs" class="ac-overlay">
+  <div class="ac-overlay-header">
+    <div>
+      <div class="ac-overlay-tag">Academy Wing · Component 02</div>
+      <div class="ac-overlay-title">Certificate to Masters Programs</div>
+    </div>
+    <button class="ac-close-btn" onclick="closeAcademyOverlay('programs')">✕ Close</button>
+  </div>
+  <div class="ac-body">
+    <div class="ac-hero-tag">Structured Learning Pathways</div>
+    <h1 class="ac-hero-h1">From First <em>Certificate</em><br>to Global Mastery</h1>
+    <p class="ac-hero-desc">GITA Academy offers a progressive, interconnected series of programs — each building on the last, each linked to your GCS Audit score. Every credential is blockchain-verified and listed in the GCS Public Registry.</p>
+    <div class="ac-quote">"Education is not the filling of a bucket but the lighting of a fire — and thinking is the fire that lights everything else."</div>
+
+    <div class="ac-section-title">The Learning Ladder</div>
+    <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);">
+      <div class="ac-card" style="display:grid;grid-template-columns:80px 1fr;gap:1.2rem;align-items:center;">
+        <div style="text-align:center;"><div class="ac-card-num" style="font-size:2.5rem;">01</div><div style="font-size:0.6rem;color:#E8C87A;letter-spacing:0.1em;">4–8 WKS</div></div>
+        <div><div class="ac-card-title">Certificate in Thinking Foundations</div><div class="ac-card-desc">TPO Foundation · Introduction to all 7 dimensions · Bias identification workshop · Personal cognitive profile. <strong style="color:var(--white);">₹4,999+</strong></div></div>
+      </div>
+      <div class="ac-card" style="display:grid;grid-template-columns:80px 1fr;gap:1.2rem;align-items:center;">
+        <div style="text-align:center;"><div class="ac-card-num" style="font-size:2.5rem;">02</div><div style="font-size:0.6rem;color:#E8C87A;letter-spacing:0.1em;">3–6 MOS</div></div>
+        <div><div class="ac-card-title">Diploma in TPO — Thinking Process Optimization</div><div class="ac-card-desc">Deep dive into all 6 TPO pillars · Bi-weekly TPO tracking · Case-based learning · Certified TPO Practitioner credential. <strong style="color:var(--white);">₹24,999+</strong></div></div>
+      </div>
+      <div class="ac-card" style="display:grid;grid-template-columns:80px 1fr;gap:1.2rem;align-items:center;">
+        <div style="text-align:center;"><div class="ac-card-num" style="font-size:2.5rem;">03</div><div style="font-size:0.6rem;color:#E8C87A;letter-spacing:0.1em;">6–12 MOS</div></div>
+        <div><div class="ac-card-title">Professional Mastery in Cognitive Excellence</div><div class="ac-card-desc">Research-level cognitive work · Leadership application · TPO Mentor certification · Published cognitive case study. <strong style="color:var(--white);">₹75,000+</strong></div></div>
+      </div>
+      <div class="ac-card" style="display:grid;grid-template-columns:80px 1fr;gap:1.2rem;align-items:center;background:rgba(232,200,122,0.06);">
+        <div style="text-align:center;"><div class="ac-card-num" style="font-size:2.5rem;color:rgba(212,175,55,0.3);">★</div><div style="font-size:0.6rem;color:var(--gold);letter-spacing:0.1em;">MERIT</div></div>
+        <div><div class="ac-card-title" style="color:var(--gold);">Scholarship Programs</div><div class="ac-card-desc">Merit-based full and partial scholarships available for all programs. Applications open quarterly. TPO assessment and written statement required.</div></div>
+      </div>
+    </div>
+
+    <div class="ac-highlight">
+      <div class="ac-highlight-label">GCS Credit System</div>
+      <p>Every program earns GCS Credits — a portable, verifiable record of your cognitive development. Credits accumulate across programs and can be used to apply for the next level without repeating foundational modules.</p>
+    </div>
+
+    <div class="ac-bottom-cta">
+      <button class="ac-btn-primary" onclick="openAudit();closeAcademyOverlay('programs')">Start with Free Audit →</button>
+      <button class="ac-btn-outline" onclick="closeAcademyOverlay('programs')">Back to Academy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── OVERLAY 3: CORPORATE ── -->
+<div id="ac-overlay-corporate" class="ac-overlay">
+  <div class="ac-overlay-header">
+    <div>
+      <div class="ac-overlay-tag">Academy Wing · Component 03</div>
+      <div class="ac-overlay-title">Corporate & L&D Programs</div>
+    </div>
+    <button class="ac-close-btn" onclick="closeAcademyOverlay('corporate')">✕ Close</button>
+  </div>
+  <div class="ac-body">
+    <div class="ac-hero-tag">Enterprise Cognitive Development</div>
+    <h1 class="ac-hero-h1">Thinking Quality<br>as <em>Organizational</em> Strategy</h1>
+    <p class="ac-hero-desc">In the AI era, competitive advantage doesn't come from better tools — everyone has the same tools. It comes from better thinking. GITA Corporate programs build measurable cognitive excellence across your entire organization.</p>
+    <div class="ac-quote">"An organization thinks the way its people think. Upgrade the thinking, and everything else follows."</div>
+
+    <div class="ac-section-title">Program Types</div>
+    <div class="ac-grid-2">
+      <div class="ac-card"><div class="ac-card-title">Leadership Thinking Cohort</div><div class="ac-card-sub">For C-Suite & Senior Leaders</div><div class="ac-card-desc">6-week intensive. Pre/post TPO assessment. Decision quality mapping. Cognitive blind spot audit. Personal TPO roadmap for each leader.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Team Cognitive Health Index</div><div class="ac-card-sub">For Functional Teams</div><div class="ac-card-desc">Collective TPO baseline. Team thinking pattern analysis. Identifies groupthink, decision bottlenecks and collaboration friction.</div></div>
+      <div class="ac-card" onclick="openAcademyOverlay('ld-gcc')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-title" style="color:#E8C87A;">L&D Integration Program</div>
+        <div class="ac-card-sub">For HR & Learning Teams</div>
+        <div class="ac-card-desc">Train your internal trainers. License GITA frameworks. Embed thinking quality into your existing L&D architecture.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;letter-spacing:0.05em;margin-top:0.8rem;">The GCC Opportunity → Read Full Strategy</div>
+      </div>
+      <div class="ac-card"><div class="ac-card-title">AI-Readiness Cohort</div><div class="ac-card-sub">For Tech & Innovation Teams</div><div class="ac-card-desc">Designed for teams working with AI daily. Cognitive prompting quality. Human-AI collaboration thinking skills. GITA-ARC certification.</div></div>
+    </div>
+
+    <div class="ac-highlight">
+      <div class="ac-highlight-label">Measurable ROI</div>
+      <p>GITA Corporate programs come with a Cognitive Impact Report — pre/post TPO comparison, team-level insights, and decision quality benchmarking. The only L&D investment with a verifiable, quantified cognitive outcome.</p>
+    </div>
+
+    <div class="ac-bottom-cta">
+      <button class="ac-btn-primary" onclick="openContact();closeAcademyOverlay('corporate')">Request a Proposal →</button>
+      <button class="ac-btn-outline" onclick="closeAcademyOverlay('corporate')">Back to Academy</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── OVERLAY: L&D + GCC STRATEGY ── -->
+<div id="ac-overlay-ld-gcc" class="ac-overlay">
+  <div class="ac-overlay-header">
+    <div>
+      <div class="ac-overlay-tag">Academy Wing · Corporate & L&D · Deep Dive</div>
+      <div class="ac-overlay-title">L&D Integration Program — The GCC Opportunity</div>
+    </div>
+    <button class="ac-close-btn" onclick="closeAcademyOverlay('ld-gcc')">✕ Close</button>
+  </div>
+  <div class="ac-body">
+
+    <div class="ac-hero-tag">Strategic Context · India's Next Growth Frontier</div>
+    <h1 class="ac-hero-h1">GCC Beyond the<br><em>Metro Bubble</em></h1>
+    <p class="ac-hero-desc">India has 1,700+ Global Capability Centres generating $46B annually — concentrated in five cities. The next wave will be won not by the cities with the best roads, but by the cities with the best thinking. GITA Academy is the bridge.</p>
+    <div class="ac-quote">"The GCC model only works when the India team can operate with genuine cognitive autonomy. That autonomy is trainable — and measurable."</div>
+
+    <!-- The Problem -->
+    <div class="ac-section-title">The Concentration Problem</div>
+    <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.85;margin-bottom:1rem;">Bangalore, Hyderabad, Pune, Chennai, Gurugram captured the first GCC wave. Tier-2 cities — Indore, Nagpur, Lucknow, Bhubaneswar, Jaipur, Surat — sit with large, educated, English-capable workforces that are structurally excluded from the GCC economy.</p>
+    <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.85;margin-bottom:1.5rem;">Not because of skill deficits alone. Because of a deeper, less visible gap — <strong style="color:#FFFFFF;">a thinking gap.</strong></p>
+
+    <div class="ac-grid-2">
+      <div class="ac-card">
+        <div class="ac-card-title">What GCCs Actually Need</div>
+        <div class="ac-card-desc">Not just technical execution — but professionals who think globally, navigate ambiguity, communicate complexity upward, and recalibrate rapidly. This is a cognitive profile, not a technical one.</div>
+      </div>
+      <div class="ac-card">
+        <div class="ac-card-title">Why Tier-2 Is Ready</div>
+        <div class="ac-card-desc">The intelligence exists. The technical training exists. The English proficiency exists. What has been missing is systematic cognitive development — the thinking muscle has not been trained, not that it cannot be.</div>
+      </div>
+    </div>
+
+    <!-- The GCS Shift -->
+    <div class="ac-highlight">
+      <div class="ac-highlight-label">The GCS Advantage for Tier-2 Talent</div>
+      <p>A GCC evaluating candidates from Nagpur and Bangalore currently relies on proxy signals — college brand, prior employer — both heavily biased toward metro geography. A GCS Audit score shifts the conversation from <em>"where did you study?"</em> to <em>"how well do you think?"</em> — and that is a conversation tier-2 talent can win.</p>
+    </div>
+
+    <!-- Three Levers -->
+    <div class="ac-section-title">The Three-Lever L&D Model</div>
+    <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);margin-bottom:1.5rem;">
+      <div style="display:grid;grid-template-columns:60px 1fr;gap:1.2rem;padding:1.2rem;background:var(--navy);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:rgba(232,200,122,0.25);font-weight:700;line-height:1;">01</div>
+        <div>
+          <div style="font-size:0.88rem;color:#FFFFFF;margin-bottom:0.4rem;">Pre-Employment Cognitive Certification</div>
+          <div style="font-size:0.8rem;color:#D4DFF0;line-height:1.7;">State governments and industry bodies partner with GITA Academy to establish TPO certification pathways in tier-2 cities. Graduates earn verifiable cognitive credentials before entering the GCC talent market — building the pipeline proactively.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:60px 1fr;gap:1.2rem;padding:1.2rem;background:var(--navy);border-top:1px solid var(--border);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:rgba(232,200,122,0.25);font-weight:700;line-height:1;">02</div>
+        <div>
+          <div style="font-size:0.88rem;color:#FFFFFF;margin-bottom:0.4rem;">GCC Onboarding Cognitive Integration</div>
+          <div style="font-size:0.8rem;color:#D4DFF0;line-height:1.7;">GCCs expanding into tier-2 locations integrate GITA's TPO programs into onboarding and early career development. Rather than waiting for cognitive capability to develop through osmosis — as it does in metro environments — this accelerates the development cycle deliberately.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:60px 1fr;gap:1.2rem;padding:1.2rem;background:var(--navy);border-top:1px solid var(--border);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:rgba(232,200,122,0.25);font-weight:700;line-height:1;">03</div>
+        <div>
+          <div style="font-size:0.88rem;color:#FFFFFF;margin-bottom:0.4rem;">City-Level Cognitive Infrastructure</div>
+          <div style="font-size:0.8rem;color:#D4DFF0;line-height:1.7;">States build cognitive readiness as a measurable pillar of their GCC investment pitch — not just "50,000 engineering graduates" but a verified median TPO score across the dimensions GCC work demands. Thinking quality becomes a hard competitive differentiator between tier-2 locations.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- States to Watch -->
+    <div class="ac-section-title">The States That Will Win the Next GCC Wave</div>
+    <div class="ac-grid-3">
+      <div class="ac-card"><div class="ac-card-title">Madhya Pradesh</div><div class="ac-card-sub">Indore</div><div class="ac-card-desc">Strong commercial momentum, engineering output, and policy sophistication. Ready for structured cognitive infrastructure.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Rajasthan</div><div class="ac-card-sub">Jaipur</div><div class="ac-card-desc">Growing startup ecosystem and tech talent base. TPO certification could make Jaipur a credible GCC alternative.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Odisha</div><div class="ac-card-sub">Bhubaneswar</div><div class="ac-card-desc">Aggressive IT policy, improving infrastructure. Cognitive readiness is the missing piece for the next GCC wave.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Kerala</div><div class="ac-card-sub">Kochi · Thiruvananthapuram</div><div class="ac-card-desc">High literacy, global diaspora links, English proficiency. Cognitive certification here could yield outsized results.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Uttar Pradesh</div><div class="ac-card-sub">Lucknow · Noida</div><div class="ac-card-desc">Largest talent pool in India. Scale advantage is enormous if cognitive infrastructure is built deliberately.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Your State</div><div class="ac-card-sub">Partnership Opportunity</div><div class="ac-card-desc">GITA Academy is actively seeking state government and industry body partnerships for tier-2 GCC readiness programs.</div></div>
+    </div>
+
+    <!-- Policy Imperative -->
+    <div class="ac-highlight">
+      <div class="ac-highlight-label">The Policy Imperative</div>
+      <p>Current tier-2 GCC incentive packages are almost entirely infrastructure-focused — subsidized land, connectivity grants, power guarantees. These are necessary but not sufficient. The next generation of GCC policy needs a cognitive infrastructure component as systematic as the investment in physical infrastructure. <strong style="color:#FFFFFF;">GITA Academy is ready to be that component.</strong></p>
+    </div>
+
+
+    <!-- ══ FULL ARTICLE ══ -->
+    <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;">
+        <div style="height:1px;flex:1;background:rgba(232,200,122,0.2);"></div>
+        <div style="font-size:0.62rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;">Full Strategic Analysis</div>
+        <div style="height:1px;flex:1;background:rgba(232,200,122,0.2);"></div>
+      </div>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:300;color:#FFFFFF;line-height:1.2;margin-bottom:0.8rem;">GCC Beyond the Metro Bubble: How Thinking Quality Will Determine India's Next Growth Frontier</div>
+      <div style="font-size:0.72rem;color:#E8C87A;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem;">GITA Academy · Strategic Research</div>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#FFFFFF;margin:2rem 0 0.8rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">The Concentration Problem Nobody Is Talking About</div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">India's GCC story is, by any measure, a genuine success. Over 1,700 global capability centres. More than 1.9 million professionals. A sector generating upwards of $46 billion annually. Bangalore, Hyderabad, Pune, Chennai, Gurugram — these cities have become genuinely world-class delivery hubs for the global economy.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">And that is precisely where the problem begins. When a growth story becomes concentrated in five cities in a country of 1.4 billion people, it stops being a national transformation and becomes a metropolitan privilege. The GCC boom has created islands of global-standard work in a sea of untapped potential. Tier-2 and Tier-3 cities — Indore, Coimbatore, Nagpur, Lucknow, Bhubaneswar, Jaipur, Surat, Kochi — sit with large, educated, English-capable workforces that are structurally excluded from the GCC economy not because of skill deficits alone, but because of a deeper, less visible gap.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:2rem;">A thinking gap.</p>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#FFFFFF;margin:2rem 0 0.8rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">Why GCCs Are Still Metro-Bound</div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">The standard explanation for GCC concentration is infrastructure: airport connectivity, office supply, talent pipelines from top engineering colleges, existing vendor ecosystems. These are real factors. But they explain the first wave of GCC investment — not the persistent resistance to geographic expansion even as these constraints ease.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">The deeper reason is cognitive risk aversion on both sides. Global corporations setting up GCCs are not just buying technical skill. They are buying a certain quality of thinking — the ability to work autonomously at the intersection of complexity, ambiguity, and global context. They need professionals who can not just execute tasks, but who can manage up to global stakeholders, challenge assumptions, synthesize across domains, and make judgment calls without a playbook.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:2rem;">This cognitive profile — not the technical skill, not the English proficiency, not the infrastructure — is what tier-2 cities have been unable to reliably demonstrate at scale. And this is not a fixed condition. It is a trainable one.</p>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#FFFFFF;margin:2rem 0 0.8rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">The Thinking Quality Gap Is Real — and Measurable</div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">When GITA conducts cognitive audits across different workforce segments in India, a consistent pattern emerges. Technical competence is broadly distributed. Problem-solving capability within defined parameters is strong across geographies. But the cognitive dimensions that GCCs specifically require — Systemic Thinking, Cognitive Agility, Decision Quality under ambiguity, and Meta-Cognition — show a pronounced concentration in metro-educated, globally-exposed professionals.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:2rem;">This is not a statement about intelligence. It is a statement about cognitive environment. Metro professionals have been continuously exposed to global work cultures, diverse intellectual environments, and high-stakes complex problem-solving that builds cognitive muscle. Their tier-2 counterparts — equally intelligent, often equally technically trained — have been operating in cognitively narrower environments. The muscle exists. It simply has not been systematically developed.</p>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#FFFFFF;margin:2rem 0 0.8rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">What a GCC Actually Needs From Its Workforce</div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">A GCC is not an outsourcing centre. This distinction matters enormously and is still poorly understood by policymakers designing tier-2 expansion incentives. An outsourcing centre needs workers who execute well-defined processes reliably. A GCC needs something fundamentally different. It needs professionals who:</p>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;margin:1rem 0 1.5rem;">
+        <div style="display:flex;gap:1rem;padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.3);font-size:0.82rem;color:#D4DFF0;line-height:1.65;"><span style="color:#E8C87A;font-weight:700;min-width:16px;">→</span><span><strong style="color:#FFFFFF;">Think globally while operating locally</strong> — understand the strategic context of a German automobile company or American healthcare system and make coherent decisions without step-by-step instruction.</span></div>
+        <div style="display:flex;gap:1rem;padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.3);font-size:0.82rem;color:#D4DFF0;line-height:1.65;"><span style="color:#E8C87A;font-weight:700;min-width:16px;">→</span><span><strong style="color:#FFFFFF;">Navigate ambiguity without constant escalation</strong> — the GCC model only works when the India team can operate with genuine autonomy. Professionals who freeze at every non-standard situation destroy the economic case.</span></div>
+        <div style="display:flex;gap:1rem;padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.3);font-size:0.82rem;color:#D4DFF0;line-height:1.65;"><span style="color:#E8C87A;font-weight:700;min-width:16px;">→</span><span><strong style="color:#FFFFFF;">Communicate complexity upward to global leadership</strong> — not just language skills but cognitive confidence — the ability to hold a position, articulate a reasoning chain, and push back constructively.</span></div>
+        <div style="display:flex;gap:1rem;padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.3);font-size:0.82rem;color:#D4DFF0;line-height:1.65;"><span style="color:#E8C87A;font-weight:700;min-width:16px;">→</span><span><strong style="color:#FFFFFF;">Learn continuously and recalibrate quickly</strong> — GCC environments change rapidly. The professional who was excellent six months ago may be redundant if they cannot adapt their thinking frameworks to new tools and contexts.</span></div>
+      </div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:2rem;">None of these capabilities are developed by technical training alone. They require structured cognitive development — which is precisely what most tier-2 talent pipelines do not currently provide.</p>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#FFFFFF;margin:2rem 0 0.8rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">The Uncomfortable Question</div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">India has produced companies of genuine scale. It has produced world-class engineers, scientists, writers, and thinkers. It has the second largest startup ecosystem in the world.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">And yet — measured against population, talent density, and economic scale — the number of truly global-standard GCC operations in tier-2 cities remains disproportionately small.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:2rem;">The question is not whether the capability exists. The question is: <strong style="color:#FFFFFF;">what is the thinking infrastructure that consistently converts capability into global-scale outcomes?</strong></p>
+
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#FFFFFF;margin:2rem 0 0.8rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">Geography Is a Cognitive Problem</div>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">The GCC concentration in five Indian metros is not fundamentally a geography problem. It is a cognitive infrastructure problem that expresses itself as a geography problem.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:1rem;">Solve the cognitive infrastructure — build the thinking quality development systems, create the verification mechanisms, establish the credible certification pathways — and the geography solves itself. Global corporations are not attached to Bangalore. They are attached to the quality of thinking they reliably find there.</p>
+      <p style="font-size:0.87rem;color:#D4DFF0;line-height:1.9;margin-bottom:2rem;">Replicate that thinking quality in Indore, in Bhubaneswar, in Lucknow — and the investment follows.</p>
+
+      <div style="background:rgba(232,200,122,0.06);border:1px solid rgba(232,200,122,0.2);padding:1.5rem;margin:2rem 0;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:#E8C87A;line-height:1.65;">"This is the opportunity that India's tier-2 cities are sitting on. And it will be seized not by the cities with the best roads, but by the cities with the best thinking."</div>
+        <div style="font-size:0.68rem;color:#D4DFF0;margin-top:0.8rem;letter-spacing:0.1em;">— GITA Academy · Strategic Research</div>
+      </div>
+    </div>
+
+    <div class="ac-bottom-cta">
+      <button class="ac-btn-primary" onclick="openContact();closeAcademyOverlay('ld-gcc')">Discuss a Partnership →</button>
+      <button class="ac-btn-outline" onclick="closeAcademyOverlay('ld-gcc');openAcademyOverlay('corporate')">← Back to Corporate</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── OVERLAY 4: SCHOOL ── -->
+<div id="ac-overlay-school" class="ac-overlay">
+  <div class="ac-overlay-header">
+    <div>
+      <div class="ac-overlay-tag">Academy Wing · Component 04</div>
+      <div class="ac-overlay-title">Thinking Education — Schools to Universities</div>
+    </div>
+    <button class="ac-close-btn" onclick="closeAcademyOverlay('school')">✕ Close</button>
+  </div>
+  <div class="ac-body">
+    <div class="ac-hero-tag">K–12 Thinking Education</div>
+    <h1 class="ac-hero-h1">Teach Children<br>How to <em>Think —</em><br>Not Just What to Think</h1>
+    <p class="ac-hero-desc">The biggest gap in modern education is not content — it is cognition. Students learn facts, formulas, and frameworks. They are rarely taught how to think. GITA School Integration brings structured thinking education into every classroom.</p>
+    <div class="ac-quote">"The student who knows how to think will outperform the student who only knows what to think — every single time."</div>
+
+    <div class="ac-section-title">Curriculum Compatibility — Select Your Board</div>
+    <div class="ac-grid-2">
+
+      <div class="ac-card" onclick="openAcademyOverlay('board-cbse')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-title" style="color:#E8C87A;">CBSE Integration</div>
+        <div class="ac-card-desc">Mapped to CBSE competency framework. Embedded in existing subjects — no additional burden on timetable. Teacher training included.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Implementation Guide →</div>
+      </div>
+
+      <div class="ac-card" onclick="openAcademyOverlay('board-icse')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-title" style="color:#E8C87A;">ICSE Integration</div>
+        <div class="ac-card-desc">Critical thinking and analytical reasoning enhancement layer. Works alongside ICSE's emphasis on detailed understanding.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Implementation Guide →</div>
+      </div>
+
+      <div class="ac-card" onclick="openAcademyOverlay('board-ib')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-title" style="color:#E8C87A;">IB Integration</div>
+        <div class="ac-card-desc">Deepens Theory of Knowledge (TOK) and CAS components. TPO credential as a portfolio element for university applications.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Implementation Guide →</div>
+      </div>
+
+      <div class="ac-card" onclick="openAcademyOverlay('board-cambridge')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div class="ac-card-title" style="color:#E8C87A;">Cambridge Integration</div>
+        <div class="ac-card-desc">Thinking Skills subject enrichment. Aligns with Cambridge's emphasis on higher-order thinking and independent learning.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Implementation Guide →</div>
+      </div>
+
+    </div>
+
+    <div class="ac-section-title">What Schools Receive</div>
+    <div class="ac-grid-3">
+      <div class="ac-card"><div class="ac-card-title">Student TPO Baseline</div><div class="ac-card-desc">Annual cognitive benchmarking for every student from Grade 6 onwards.</div></div>
+      <div class="ac-card"><div class="ac-card-title">Teacher Training</div><div class="ac-card-desc">Certified GITA Thinking Educator program for faculty. Includes TPO basics.</div></div>
+      <div class="ac-card"><div class="ac-card-title">School Cognitive Index</div><div class="ac-card-desc">Institution-level thinking quality score. Competitive benchmarking across peer schools.</div></div>
+    </div>
+
+    <!-- Institution Type Cards -->
+    <div class="ac-section-title" style="margin-top:2.5rem;">Choose Your Institution Type</div>
+    <p style="font-size:0.82rem;color:#D4DFF0;margin-bottom:1.5rem;line-height:1.7;">TPO is the core intervention — adapted to the cognitive needs of each institution type. Select your category to see the tailored program.</p>
+
+    <div class="ac-grid-2">
+
+      <div class="ac-card" onclick="openAcademyOverlay('edu-school')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div style="font-size:1.6rem;margin-bottom:0.6rem;">🏫</div>
+        <div class="ac-card-title" style="color:#E8C87A;">Schools · K–12</div>
+        <div class="ac-card-sub">TPO Junior Program</div>
+        <div class="ac-card-desc">Build thinking habits from the foundation. Rote learning replaced with structured cognitive development — embedded in daily curriculum.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Program →</div>
+      </div>
+
+      <div class="ac-card" onclick="openAcademyOverlay('edu-college')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div style="font-size:1.6rem;margin-bottom:0.6rem;">🎓</div>
+        <div class="ac-card-title" style="color:#E8C87A;">Academic Colleges</div>
+        <div class="ac-card-sub">TPO Standard Program</div>
+        <div class="ac-card-desc">Arts, Science, Commerce — degrees that produce graduates who can think, not just recall. Cognitive skills as a graduation differentiator.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Program →</div>
+      </div>
+
+      <div class="ac-card" onclick="openEngOverlay()" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div style="font-size:1.6rem;margin-bottom:0.6rem;">⚙️</div>
+        <div class="ac-card-title" style="color:#E8C87A;">Technical Institutions</div>
+        <div class="ac-card-sub">TPO + GITA-ARC</div>
+        <div class="ac-card-desc">Engineering, Polytechnic, ITI — technical excellence paired with systemic thinking and AI-era cognitive readiness. The engineer who thinks, not just executes.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Program →</div>
+      </div>
+
+      <div class="ac-card" onclick="openAcademyOverlay('edu-professional')" style="cursor:pointer;border-color:rgba(232,200,122,0.3);transition:background 0.25s;" onmouseover="this.style.background='rgba(232,200,122,0.06)'" onmouseout="this.style.background=''">
+        <div style="font-size:1.6rem;margin-bottom:0.6rem;">👔</div>
+        <div class="ac-card-title" style="color:#E8C87A;">Professional Colleges</div>
+        <div class="ac-card-sub">TPO Advanced Program</div>
+        <div class="ac-card-desc">MBA, Law, Medical, CA — where decisions impact lives and organizations. Decision quality and ethical reasoning as core professional competencies.</div>
+        <div style="font-size:0.72rem;color:#E8C87A;margin-top:0.8rem;letter-spacing:0.05em;">View Program →</div>
+      </div>
+
+    </div>
+
+    <div class="ac-bottom-cta">
+      <button class="ac-btn-primary" onclick="openContact();closeAcademyOverlay('school')">Enquire for Your Institution →</button>
+      <button class="ac-btn-outline" onclick="closeAcademyOverlay('school')">Back to Academy</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ══════════════════════════════════════ -->

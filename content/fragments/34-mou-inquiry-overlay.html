@@ -1,0 +1,158 @@
+<!-- ======= MOU + INQUIRY OVERLAY ============ -->
+<!-- ══════════════════════════════════════════ -->
+
+<div id="mou-inquiry-overlay" style="display:none;position:fixed;cursor:auto;inset:0;z-index:9600;overflow-y:auto;background:rgba(6,15,30,0.98);font-family:'DM Sans',sans-serif;">
+  <div style="position:sticky;top:0;z-index:10;background:rgba(6,15,30,0.97);backdrop-filter:blur(8px);padding:1rem 2rem;border-bottom:1px solid rgba(232,200,122,0.2);display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-size:0.58rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;margin-bottom:0.2rem;">GITA · Educational Partnership</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#FFFFFF;" id="mou-overlay-title">Partnership MOU & Inquiry</div>
+    </div>
+    <button onclick="closeMouOverlay()" style="background:transparent;border:1px solid rgba(232,200,122,0.3);color:rgba(232,200,122,0.7);padding:0.4rem 1rem;font-size:0.75rem;cursor:pointer;">✕ Close</button>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:2.5rem 2rem 5rem;">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div style="font-size:0.6rem;letter-spacing:0.2em;color:#E8C87A;text-transform:uppercase;margin-bottom:0.6rem;">One Step to Partnership</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;color:#FFFFFF;line-height:1.2;margin-bottom:0.8rem;">Review the MOU. Share Your Details.<br>We Will Reach Out Within 48 Hours.</h1>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+
+      <!-- LEFT: MOU Summary -->
+      <div>
+        <div style="font-size:0.62rem;letter-spacing:0.15em;color:#E8C87A;text-transform:uppercase;margin-bottom:1rem;">📄 MOU Highlights</div>
+
+        <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem;">
+          <div style="padding:1rem 1.2rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.4);">
+            <div style="font-size:0.82rem;color:#E8C87A;font-weight:600;margin-bottom:0.3rem;">Partnership — Not Vendor</div>
+            <div style="font-size:0.78rem;color:#D4DFF0;line-height:1.65;">GITA operates as your academic partner. Your institution retains full autonomy. No lock-in approach.</div>
+          </div>
+          <div style="padding:1rem 1.2rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.4);">
+            <div style="font-size:0.82rem;color:#E8C87A;font-weight:600;margin-bottom:0.3rem;">Pilot First</div>
+            <div style="font-size:0.78rem;color:#D4DFF0;line-height:1.65;">All partnerships begin with a single-semester pilot — one grade, one department, one cohort. Full commitment only after both parties are satisfied.</div>
+          </div>
+          <div style="padding:1rem 1.2rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.4);">
+            <div style="font-size:0.82rem;color:#E8C87A;font-weight:600;margin-bottom:0.3rem;">Easy Exit</div>
+            <div style="font-size:0.78rem;color:#D4DFF0;line-height:1.65;">60-day notice, no cause required. Pro-rata refund for undelivered programs. Student data returned in standard format.</div>
+          </div>
+          <div style="padding:1rem 1.2rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.4);">
+            <div style="font-size:0.82rem;color:#E8C87A;font-weight:600;margin-bottom:0.3rem;">Student Data Protection</div>
+            <div style="font-size:0.78rem;color:#D4DFF0;line-height:1.65;">Individual GCS data never shared with third parties. Used only for educational development — with student/guardian consent.</div>
+          </div>
+          <div style="padding:1rem 1.2rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.4);">
+            <div style="font-size:0.82rem;color:#E8C87A;font-weight:600;margin-bottom:0.3rem;">IP & Materials</div>
+            <div style="font-size:0.78rem;color:#D4DFF0;line-height:1.65;">All GITA curriculum and tools remain GITA's IP. Institution gets full-use license for the program duration.</div>
+          </div>
+          <div style="padding:1rem 1.2rem;background:rgba(255,255,255,0.02);border-left:2px solid rgba(232,200,122,0.4);">
+            <div style="font-size:0.82rem;color:#E8C87A;font-weight:600;margin-bottom:0.3rem;">2-Year Term, Annual Review</div>
+            <div style="font-size:0.78rem;color:#D4DFF0;line-height:1.65;">Initial 2-year MOU with annual program plans. Auto-renews only if both parties are satisfied.</div>
+          </div>
+        </div>
+
+        <!-- Download Button -->
+        <div style="background:rgba(232,200,122,0.05);border:1px solid rgba(232,200,122,0.2);padding:1.2rem;text-align:center;">
+          <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.8rem;">Full MOU available for review before any commitment</div>
+          <a href="GITA_MOU_Master_Template.pdf" download style="display:inline-block;background:#E8C87A;color:#0D1F3C;padding:0.8rem 1.8rem;font-size:0.82rem;font-weight:700;text-decoration:none;letter-spacing:0.05em;">⬇ Download Full MOU (PDF)</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Inquiry Form -->
+      <div>
+        <div style="font-size:0.62rem;letter-spacing:0.15em;color:#E8C87A;text-transform:uppercase;margin-bottom:1rem;">📋 Partnership Inquiry</div>
+
+        <div style="display:flex;flex-direction:column;gap:0.8rem;" id="mou-form">
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Your Name *</div>
+            <input id="mou-name" type="text" placeholder="Principal / HOD / Director"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Designation *</div>
+            <input id="mou-designation" type="text" placeholder="e.g. Principal, Dean, Director"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Institution Name *</div>
+            <input id="mou-institution" type="text" placeholder="Full name of your institution"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Institution Type *</div>
+            <select id="mou-type"
+              style="width:100%;background:#0D1F3C;border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;cursor:pointer;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'">
+              <option value="" style="background:#0D1F3C;">Select type...</option>
+              <option value="school" style="background:#0D1F3C;">School K-12</option>
+              <option value="college" style="background:#0D1F3C;">Academic College</option>
+              <option value="technical" style="background:#0D1F3C;">Technical Institution</option>
+              <option value="professional" style="background:#0D1F3C;">Professional College (MBA/Law/Medical)</option>
+            </select>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">City & State *</div>
+            <input id="mou-location" type="text" placeholder="e.g. Jaipur, Rajasthan"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Phone Number *</div>
+            <input id="mou-phone" type="tel" placeholder="+91 XXXXX XXXXX"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Email Address *</div>
+            <input id="mou-email" type="email" placeholder="your@institution.edu.in"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"/>
+          </div>
+
+          <div>
+            <div style="font-size:0.72rem;color:#D4DFF0;margin-bottom:0.4rem;letter-spacing:0.03em;">Message (Optional)</div>
+            <textarea id="mou-message" placeholder="Any specific questions about the program or MOU..."
+              rows="3"
+              style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#FFFFFF;padding:0.75rem 1rem;font-size:0.85rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;resize:vertical;"
+              onfocus="this.style.borderColor='rgba(232,200,122,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'"></textarea>
+          </div>
+
+          <div id="mou-form-error" style="display:none;font-size:0.78rem;color:#ff6b6b;padding:0.5rem 0;"></div>
+
+          <button onclick="submitMouInquiry()"
+            style="background:#E8C87A;color:#0D1F3C;border:none;padding:1rem 2rem;font-size:0.88rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;width:100%;margin-top:0.4rem;">
+            Submit Partnership Inquiry →
+          </button>
+
+          <div style="font-size:0.7rem;color:rgba(212,212,212,0.5);text-align:center;line-height:1.6;">
+            GITA will respond within 48 working hours.<br>No commitment required at this stage.
+          </div>
+        </div>
+
+        <!-- Success Message (hidden) -->
+        <div id="mou-success" style="display:none;text-align:center;padding:2.5rem 1rem;">
+          <div style="font-size:2rem;margin-bottom:1rem;">✅</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#FFFFFF;margin-bottom:0.8rem;">Inquiry Received</div>
+          <div style="font-size:0.85rem;color:#D4DFF0;line-height:1.8;margin-bottom:1.5rem;">Thank you. A GITA Partnership Coordinator will contact you within 48 working hours to discuss the MOU and program options for your institution.</div>
+          <button onclick="closeMouOverlay()" style="background:transparent;border:1px solid rgba(232,200,122,0.4);color:#E8C87A;padding:0.8rem 1.8rem;font-size:0.82rem;cursor:pointer;">Close</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ══════════════════════════════════════════ -->
