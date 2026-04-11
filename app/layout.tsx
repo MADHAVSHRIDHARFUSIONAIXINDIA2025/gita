@@ -25,7 +25,7 @@ export default function RootLayout({
         {children}
         <Script
           src="/assets/js/gita-legacy.js"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </body>
     </html>
